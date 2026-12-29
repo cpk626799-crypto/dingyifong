@@ -1,4 +1,4 @@
-import { turnstileSiteKey, invitationSignup } from './access-settings.js';
+import { turnstileSiteKey, invitationSignup } from './access-settings.js?v=invite2';
 import { challenge } from './challenge.js';
 import { supabase } from './supabase-client.js';
 
@@ -99,7 +99,11 @@ async function initLogin() {
 
 async function initRegister() {
   const form = $('#registerForm');
-  if (!form || !turnstileSiteKey || !invitationSignup) return;
+  if (!form) return;
+  if (!turnstileSiteKey || !invitationSignup) {
+    $('#closedNotice').textContent = '目前暫停新會員註冊。既有會員請使用下方登入連結。';
+    return;
+  }
   const gate = challenge(form, 'signup', setMessage);
   $('#closedNotice').hidden = true;
   form.style.display = '';
