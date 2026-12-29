@@ -13,9 +13,9 @@
       <div class="brand-mark">冊</div>
       <p class="eyebrow">MEMBER REGISTRATION</p>
       <h1>建立會員帳號</h1>
-      <p>註冊流程：送出資料 → 收取 Email 驗證信 → 完成驗證 → 等待管理員審核 → 啟用後登入使用。</p>
+      <p>請先向丁老師索取邀請碼，再以受邀信箱送出資料 → 收取 Email 驗證信 → 完成驗證 → 等待管理員審核 → 啟用後登入使用。</p>
       <div class="auth-feature-list">
-        <span>註冊不代表立即取得使用權</span>
+        <span>邀請碼限本人使用，72 小時內有效</span>
         <span>會員資格可設定啟用、停權與到期日</span>
         <span>帳號僅供本人依授權範圍使用</span>
       </div>
@@ -24,7 +24,11 @@
     <section class="auth-card">
       <p class="eyebrow">SIGN UP</p>
       <h2>會員註冊</h2>
-      <form id="registerForm" class="auth-form">
+      <p id="closedNotice" role="status">目前暫停新會員註冊。既有會員請使用下方登入連結。</p>
+      <form id="registerForm" class="auth-form" style="display:none">
+        <label>學員邀請碼
+          <input id="inviteCode" autocomplete="off" required maxlength="32" pattern="[a-fA-F0-9]{32}" placeholder="請貼上 32 碼邀請碼" />
+        </label>
         <label>姓名／顯示名稱
           <input id="registerName" type="text" autocomplete="name" required maxlength="60" placeholder="請輸入姓名或顯示名稱" />
         </label>
@@ -41,9 +45,9 @@
       </form>
       <div id="authMessage" class="auth-message" hidden></div>
       <div class="auth-actions"><a href="login.html">返回會員登入</a></div>
-      <p class="auth-fine">本頁僅蒐集會員登入與授權管理所需資料。正式上線前可再補充隱私權與會員使用條款。</p>
+      <p class="auth-fine">本頁僅蒐集會員登入與授權管理所需資料。</p>
     </section>
   </main>
-  <script type="module" src="assets/auth-pages.js"></script>
+  <script type="module" src="assets/auth-pages.js?v=invite1"></script>
 </body>
 </html>

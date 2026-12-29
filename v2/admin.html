@@ -122,6 +122,38 @@
       </div>
     </section>
 
+    <section class="panel" id="security" hidden>
+      <style>
+        #security[hidden]{display:none}
+        #security .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+        #security input,#security button{padding:10px 14px;border-radius:10px;border:1px solid #a38b52;background:#101b30;color:#fff3cf;font:inherit;max-width:100%}
+        #security button{cursor:pointer}
+        #security button:disabled{opacity:.55;cursor:default}
+        #security .gold{background:#ebcf84;color:#141e30;font-weight:600}
+        #security output{overflow-wrap:anywhere;color:#ffe197;user-select:all}
+        #security p{line-height:1.65;margin:.45em 0}
+        .admin-table input.reviewPick{width:18px;height:18px;accent-color:#eac56b;vertical-align:middle;margin-right:10px}
+      </style>
+      <h2>學員邀請與批次審核</h2>
+      <p id="guardState" role="status">正在確認權限…</p>
+      <div class="tools">
+        <input type="email" id="studentMail" placeholder="學員電子信箱" aria-label="受邀學員電子信箱" required>
+        <button class="gold" id="issueCode">產生邀請碼</button>
+        <button id="cancelCode">撤銷邀請碼</button>
+      </div>
+      <output id="issueResult"></output>
+      <p>邀請碼綁定信箱，72 小時內限用一次。請私下轉交學員，重新產生會取代舊碼。</p>
+      <hr>
+      <p>限未設定起訖日的一般會員。停權會保留資料，復原後回到待審核。變更篩選時會取消勾選。</p>
+      <div class="tools">
+        <button id="pickPending">勾選篩選結果中的待審核會員</button>
+        <button id="pickNone">取消勾選</button>
+        <button id="hold" disabled>批次停權</button>
+        <button id="undo" disabled>還原至待審核</button>
+        <span id="selectedCount" aria-live="polite"></span>
+      </div>
+      <p id="reviewResult" role="status"></p>
+    </section>
     <section class="panel">
       <div class="section-title inline-title">
         <div><p>MEMBERS</p><h2>會員資料</h2></div>
@@ -145,6 +177,6 @@
     </section>
   </main>
 
-  <script type="module" src="assets/admin.js?v=20260927-permissions"></script>
+  <script type="module" src="assets/admin.js?v=invite1"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+import { turnstileSiteKey, invitationSignup } from './access-settings.js';
+import { challenge } from './challenge.js';
 import { supabase } from './supabase-client.js';
 
 const $ = (s) => document.querySelector(s);
@@ -16,7 +18,7 @@ function redirectTarget(defaultTarget = 'member-tools.html') {
   if (!value) return defaultTarget;
   // 僅允許站內相對頁面，避免開放式重新導向。
   if (/^(https?:|\/\/|javascript:)/i.test(value)) return defaultTarget;
-  return value;
+  return /^[a-zA-Z0-9_-]+[.]html([?#].*)?$/.test(value) ? value : defaultTarget;
 }
 
 async function getOwnProfile(userId) {
@@ -59,19 +61,23 @@ async function initLogin() {
     } catch (_) {}
   }
 
+  const gate = challenge(form, 'login', setMessage);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = $('#loginEmail').value.trim();
     const password = $('#loginPassword').value;
     const btn = $('#loginSubmit');
+    const captchaToken = gate.take();
+    if (captchaToken === null || (!turnstileSiteKey && btn.disabled)) return;
     btn.disabled = true;
     btn.textContent = '登入中…';
     setMessage('正在驗證會員資料…');
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken } }).catch(error => ({error}));
     if (error) {
       setMessage(error.message.includes('Email not confirmed') ? '此 Email 尚未完成驗證，請先點擊驗證信中的連結。' : '登入失敗：Email、密碼或帳號狀態不正確。', 'error');
       btn.disabled = false;
+      gate.reset();
       btn.textContent = '會員登入';
       return;
     }
@@ -85,6 +91,7 @@ async function initLogin() {
       await supabase.auth.signOut();
       setMessage('登入成功但找不到會員資料，請聯絡管理員。', 'error');
       btn.disabled = false;
+      gate.reset();
       btn.textContent = '會員登入';
     }
   });
@@ -92,7 +99,10 @@ async function initLogin() {
 
 async function initRegister() {
   const form = $('#registerForm');
-  if (!form) return;
+  if (!form || !turnstileSiteKey || !invitationSignup) return;
+  const gate = challenge(form, 'signup', setMessage);
+  $('#closedNotice').hidden = true;
+  form.style.display = '';
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const displayName = $('#registerName').value.trim();
@@ -110,6 +120,8 @@ async function initRegister() {
       return;
     }
 
+    const captchaToken = gate.take();
+    if (!captchaToken) return;
     btn.disabled = true;
     btn.textContent = '建立帳號中…';
     const emailRedirectTo = new URL('verify.html', location.href).href;
@@ -117,14 +129,16 @@ async function initRegister() {
       email,
       password,
       options: {
-        data: { display_name: displayName },
+        captchaToken,
+        data: { display_name: displayName, invite_code: $('#inviteCode').value.trim() },
         emailRedirectTo
       }
-    });
+    }).catch(error => ({error}));
 
     if (error) {
-      setMessage(`註冊失敗：${error.message}`, 'error');
+      setMessage('無法完成註冊。請核對受邀信箱、邀請碼和有效期限，或聯絡丁老師。', 'error');
       btn.disabled = false;
+      gate.reset();
       btn.textContent = '註冊會員';
       return;
     }
