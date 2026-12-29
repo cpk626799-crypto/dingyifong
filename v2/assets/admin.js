@@ -45,7 +45,7 @@ function render() {
   const list = filteredRows();
   tbody.innerHTML = list.map(r => `
     <tr data-id="${esc(r.id)}">
-      <td><strong>${esc(r.display_name || '未填姓名')}</strong><small>${esc(r.email || '')}</small></td>
+      <td>${picker(r)}<strong>${esc(r.display_name || '未填姓名')}</strong><small>${esc(r.email || '')}</small></td>
       <td><span class="admin-role ${r.role === 'admin' ? 'is-admin' : ''}">${r.role === 'admin' ? '管理員' : '會員'}</span></td>
       <td>
         <select class="admin-status-select" data-field="status" ${r.id===currentUserId?'disabled title="目前登入的管理員不可在此停權自己"':''}>
@@ -64,6 +64,7 @@ function render() {
     </tr>
   `).join('');
 
+  updateSelection();
   const counts = rows.reduce((a,r) => { a[r.status]=(a[r.status]||0)+1; return a; }, {});
   if (summary) summary.textContent = `會員 ${rows.length} 人｜待審核 ${counts.pending||0}｜已啟用 ${counts.active||0}｜已停權 ${counts.suspended||0}`;
 }
@@ -82,6 +83,16 @@ async function loadMembers() {
     return;
   }
   rows = data || [];
+  const admin = rows.some(r => r.id === currentUserId && r.role === 'admin' && r.status === 'active');
+  panel.hidden = !admin;
+  ready = false;
+  if (admin) {
+    const result = await supabase.rpc('member_restorable');
+    ready = !result.error;
+    restorable = new Set(result.data || []);
+    el('guardState').textContent = ready ? '可管理邀請與待審核名單，每批最多 100 人。' : '安全管理尚未連接，請確認資料庫設定與管理權限。';
+    el('issueCode').disabled = el('cancelCode').disabled = el('pickPending').disabled = !ready;
+  }
   render();
 }
 
@@ -132,4 +143,75 @@ tbody?.addEventListener('click', event => {
 
 document.querySelector('#adminRefresh')?.addEventListener('click', loadMembers);
 
+
+const el = id => document.getElementById(id);
+const panel = el('security');
+let restorable = new Set(), ready = false, saving = false;
+
+function picker(r) {
+  if (!ready || r.id === currentUserId || r.starts_at || r.expires_at ||
+      !['member','student','user'].includes(r.role) || r.plan !== 'free') return '';
+  const action = r.status === 'pending' ? 'hold' :
+    r.status === 'suspended' && restorable.has(r.id) ? 'undo' : '';
+  if (!action) return '';
+  return `<input class="reviewPick" type="checkbox" value="${esc(r.id)}" data-action="${action}"
+    aria-label="${action === 'hold' ? '停權' : '還原'} ${esc(r.email)}">`;
+}
+
+function updateSelection() {
+  const selection = [...tbody.querySelectorAll('.reviewPick:checked')];
+  el('selectedCount').textContent = '已選 ' + selection.length + ' 人';
+  for (const action of ['hold','undo']) {
+    el(action).disabled = saving || !ready || !selection.length || selection.length > 100 ||
+      selection.some(box => box.dataset.action !== action);
+  }
+  return selection;
+}
+tbody.addEventListener('change', updateSelection);
+for (const control of ['pickPending','pickNone']) {
+  el(control).onclick = () => {
+    let count = 0;
+    for (const box of tbody.querySelectorAll('.reviewPick')) {
+      box.checked = control === 'pickPending' && box.dataset.action === 'hold' && count++ < 100;
+    }
+    el('reviewResult').textContent = count > 100 ? '僅勾選前 100 人。' : '';
+    updateSelection();
+  };
+}
+for (const action of ['hold','undo']) {
+  el(action).onclick = async () => {
+    const selection = updateSelection();
+    if (el(action).disabled) return;
+    const names = selection.map(box => box.closest('td').querySelector('small').textContent);
+    if (!confirm(`確認${el(action).textContent}共 ${selection.length} 人？\n${names.join('\n')}\n操作後將重新載入名單，未儲存的編輯會消失。`)) return;
+    saving = true;
+    updateSelection();
+    const result = el('reviewResult');
+    result.textContent = '處理中…';
+    try {
+      const {data,error} = await supabase.rpc('member_review', {
+        p_ids: selection.map(box => box.value), p_restore: action === 'undo'
+      });
+      result.textContent = error ? '操作未確認，請重新核對狀態及權限。' : '已完成' + el(action).textContent + '，共 ' + data + ' 人。';
+      await loadMembers();
+    } catch { result.textContent = '連線中斷，請重新整理確認結果。'; }
+    finally { saving = false; updateSelection(); }
+  };
+}
+const mail = el('studentMail'), output = el('issueResult');
+mail.oninput = () => { output.textContent = ''; };
+for (const button of ['issueCode','cancelCode']) {
+  el(button).onclick = async () => {
+    if (!ready || !mail.reportValidity()) return;
+    const revoke = button === 'cancelCode';
+    if (!confirm((revoke ? '撤銷 ' : '為以下信箱產生新碼並取代舊碼：') + mail.value)) return;
+    mail.disabled = el('issueCode').disabled = el('cancelCode').disabled = true;
+    output.textContent = '處理中…';
+    try {
+      const {data,error} = await supabase.rpc('member_invite',{p_email:mail.value.trim(),p_revoke:revoke});
+      output.textContent = error ? '無法完成，請核對信箱、註冊狀態及權限。' : revoke ? '已撤銷' : data;
+    } catch { output.textContent = '連線中斷，請重新產生。'; }
+    finally { mail.disabled = false; el('issueCode').disabled = el('cancelCode').disabled = !ready; }
+  };
+}
 loadMembers();

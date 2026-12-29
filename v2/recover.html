@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>重設密碼｜天書三式會員</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>[hidden]{display:none!important}</style>
+</head>
+<body class="dark-system auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">天</div>
+      <p class="eyebrow">MEMBER ACCESS</p>
+      <h1>天書三式會員服務</h1>
+      <p>請在提出申請的同一部裝置、同一個瀏覽器開啟最新一封重設信。請勿將連結轉傳給他人。</p>
+    </section>
+    <section class="auth-card">
+      <h2>重設會員密碼</h2>
+      <p role="status" id="note">正在確認重設功能…</p>
+      <form id="requestReset" class="auth-form" hidden>
+        <label>註冊信箱<input id="mail" type="email" autocomplete="email" required></label>
+        <button type="submit" class="auth-primary-btn" disabled>寄送重設信</button>
+      </form>
+      <form id="newPassword" class="auth-form" hidden>
+        <label>新密碼<input id="first" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>再次輸入新密碼<input id="second" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button type="submit" class="auth-primary-btn">更新密碼</button>
+      </form>
+      <div class="auth-actions"><a href="login.html">返回會員登入</a></div>
+    </section>
+  </main>
+  <script type="module" src="assets/recover.js"></script>
+</body>
+</html>
