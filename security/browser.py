@@ -9,7 +9,13 @@ const rows = [
  {id:'c',role:'member',status:'pending',plan:'formal'}
 ];
 export const supabase={
- auth:{getSession:async()=>({data:{session:location.pathname.endsWith('admin.html')?{user:{id:'a'}}:null}}),
+ auth:{
+ resetPasswordForEmail:async (email,options)=>{window.submitted={options};return {error:null}},
+ exchangeCodeForSession:async code=>code==='mock-valid'?{data:{session:{user:{id:'b'}}}}:{error:true},
+ getUser:async()=>({data:{user:{id:'b'}}}),
+ updateUser:async()=>{window.changed=true;return {}},
+ signOut:async()=>{},
+ getSession:async()=>({data:{session:location.pathname.endsWith('admin.html')?{user:{id:'a'}}:null}}),
  signUp:async x=>{window.submitted=x;return {data:{}};},
  signInWithPassword:async x=>{window.submitted=x;return {error:{message:'test'}};}},
  from:()=>({select:()=>({order:async()=>({data:rows})})}),
@@ -60,6 +66,25 @@ with sync_playwright() as pw:
         assert p.evaluate('window.submitted.options.captchaToken')=='mock-proof'
         if page=='login':assert p.evaluate('window.didReset') and p.is_disabled('#loginSubmit')
         else:assert p.evaluate('window.submitted.options.data.invite_code')=='b'*32
+    go('recover')
+    p.wait_for_function('!!window.verify')
+    assert p.is_disabled('#requestReset button')
+    p.fill('#mail','test@example.org')
+    p.evaluate("window.verify('mock-recovery')")
+    p.click('#requestReset button')
+    assert p.evaluate('window.submitted.options')==dict(captchaToken='mock-recovery',redirectTo='http://localhost/v2/recover')
+    p.goto('http://localhost/v2/recover.html?code=invalid')
+    assert not p.is_visible('#newPassword')
+    p.goto('http://localhost/v2/recover.html?code=mock-valid')
+    assert '?' not in p.url
+    p.fill('#first','mock-password')
+    p.fill('#second','mock-wrong')
+    p.click('#newPassword button')
+    assert not p.evaluate('!!window.changed')
+    p.fill('#second','mock-password')
+    p.click('#newPassword button')
+    assert p.evaluate('window.changed') and not p.is_visible('#newPassword')
+    print('PASS reset request, invalid code, mismatch and update')
     go('admin')
     p.fill('#studentMail','test@example.org')
     p.click('#issueCode')

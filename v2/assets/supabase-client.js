@@ -9,8 +9,32 @@ if (location.hostname.endsWith('.dingyifong.pages.dev') &&
   throw new Error('Preview requires a staging Supabase project');
 }
 
+// The verifier must survive opening the email in a new tab. Keep the
+// resulting recovery session in this page only, separate from normal login.
+const memory = new Map();
+const recoveryStorage = {
+  getItem(key) {
+    return key.endsWith('-code-verifier') ? localStorage.getItem(key) : memory.get(key) ?? null;
+  },
+  setItem(key, value) {
+    if (key.endsWith('-code-verifier')) localStorage.setItem(key, value);
+    else memory.set(key, value);
+  },
+  removeItem(key) {
+    if (key.endsWith('-code-verifier')) localStorage.removeItem(key);
+    else memory.delete(key);
+  }
+};
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
+  auth: document.getElementById('requestReset') ? {
+    storageKey: 'ts-member-recovery',
+    storage: recoveryStorage,
+    flowType: 'pkce',
+    detectSessionInUrl: false,
+    autoRefreshToken: false,
+    persistSession: true
+  } : {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true
