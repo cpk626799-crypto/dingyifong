@@ -1,7 +1,7 @@
 import { supabase } from './supabase-client.js';
 import { MEMBER_HOME, PLAN_LABELS, PAGE_PERMISSIONS, PERMISSIONS_VERSION,
   accountRestriction, canonicalPage, canAccessPage, denialMessage
-} from './member-permissions.js?v=20270101-member-tiers';
+} from './member-permissions.js?v=20270101-xuankong-date';
 
 const LOGIN_PAGE = 'login.html';
 const PENDING_PAGE = 'pending.html';
@@ -84,14 +84,14 @@ function injectMemberBar(profile) {
 function injectUnifiedMemberNavigation() {
   const render = () => {
     const existingStyle = document.getElementById('member-nav-unified-style');
-    if (existingStyle && !existingStyle.href.includes('v=20261013-full')) {
-      existingStyle.href = 'assets/member-navigation.css?v=20261013-full';
+    if (existingStyle && !existingStyle.href.includes('v=20270101-xuankong-date')) {
+      existingStyle.href = 'assets/member-navigation.css?v=20270101-xuankong-date';
     }
     if (!existingStyle) {
       const style = document.createElement('link');
       style.id = 'member-nav-unified-style';
       style.rel = 'stylesheet';
-      style.href = 'assets/member-navigation.css?v=20261013-full';
+      style.href = 'assets/member-navigation.css?v=20270101-xuankong-date';
       document.head.appendChild(style);
     }
 
@@ -147,6 +147,24 @@ function injectUnifiedMemberNavigation() {
         <span class="member-special-vip">${href === 'xingnian.html' ? '學生・付費・VIP' : 'VIP 專用'}</span><span class="member-special-arrow" aria-hidden="true">→</span></a>`
     ).join('');
     nav.insertAdjacentElement('afterend', special);
+    // 日課相關的進階工具：原有本命吉神入口在前，三元玄空擇日在後。
+    const jishenSections = [...document.querySelectorAll('.member-jishen-nav')];
+    const jishen = jishenSections.shift() || document.createElement('section');
+    jishenSections.forEach(duplicate => duplicate.remove());
+    jishen.className = 'member-jishen-nav';
+    jishen.setAttribute('aria-label', '本命吉神與三元玄空擇日');
+    const jishenTools = [
+      ['benming-jishen.html#jiugong', '命', '本命真祿馬貴人', '文昌天官到方', 'VIP 專用'],
+      ['xuankong-date.html#daily-selection', '卦', '三元玄空擇日（玄空大卦擇日法）', '每日十二時辰擇課', '付費會員・VIP']
+    ];
+    jishen.innerHTML = jishenTools.map(([href, mark, label, subtitle, access]) =>
+      `<a class="member-special-link member-jishen-link" href="${href}"${page === href.split('#')[0] ? ' aria-current="page"' : ''}>
+        <span class="member-special-mark" aria-hidden="true">${mark}</span>
+        <span class="member-special-text"><strong>${label}</strong><small>${subtitle}</small></span>
+        <span class="member-special-vip">${access}</span><span class="member-special-arrow" aria-hidden="true">→</span>
+      </a>`
+    ).join('');
+    special.insertAdjacentElement('afterend', jishen);
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });

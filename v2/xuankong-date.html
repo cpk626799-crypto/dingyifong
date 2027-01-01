@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="auth-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1722">
+<meta name="color-scheme" content="dark">
+<title>三元玄空擇日（玄空大卦擇日法）｜天書三式</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" id="member-nav-unified-style" href="assets/member-navigation.css?v=20270101-xuankong-date">
+<script type="module" src="assets/member-auth.js?v=20270101-xuankong-date"></script>
+<style>
+:root{color-scheme:dark;--ground:#08131e;--base:#0e1e2b;--upper:#122534;--ink:#f0f3f4;--muted:#a6bac8;--line:#293d4c;--line2:#385065;--gold:#eac584;--light:#f3dbab;--bad:#ff9e92;--yes:#73dcc4;--lit:#172f3c;--serif:"Noto Serif TC","Songti TC","Songti SC","PMingLiU","Noto Serif CJK TC",serif;--wmax:1540px;--body:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px;min-height:100%;font-size:100%;background:var(--ground)}
+body{margin:0;min-height:100vh;font-family:var(--body);font-size:1rem;line-height:1.55;color:var(--ink);font-variant-numeric:tabular-nums;background:radial-gradient(1000px 700px at 80% 0,#14304174,transparent 75%),var(--ground)}
+button,input,select{font:inherit;color:inherit;margin:0;min-width:0;line-height:1.3;border:1px solid transparent}
+input,select{background:#0a1824;border-color:var(--line2);border-radius:8px;padding:0 .84rem;width:100%;height:46px;transition:border-color .14s}
+input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--gold);cursor:pointer}
+input::placeholder{color:#93a8b7}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.46rem;white-space:nowrap;border-radius:8px;cursor:pointer;background:none;padding:.52rem .74rem;transition:color .15s,background-color .15s,border-color .15s}
+button:not(:disabled):hover,.rowButton:hover{color:var(--light);background-color:#e1bc7612}
+button:disabled{opacity:.42;cursor:default}
+select{appearance:none;padding-right:2.12rem;cursor:pointer;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23b6c7d7' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center}
+select:hover,input:hover,.soft:hover,.dateline:hover{border-color:#668096}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;z-index:3}
+input:focus-visible,select:focus-visible{outline-offset:-1px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-weight:650;letter-spacing:.055em;line-height:1.34}
+h2{font-size:1.44rem}
+a{color:var(--gold);text-underline-offset:3px}
+[hidden],#printArea{display:none!important}
+svg{display:block;flex-shrink:0}
+.ico{height:1.16em;width:1.16em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(94%,var(--wmax));margin-inline:auto}
+.top,.brand,nav,.inline,.dateline,.flabel,.flabel label,.intro,.heading,.headActions,.filters,.conditions,#summary,#switches,#switches label,.savedrow,.dialogTop,.dialogActions,footer{display:flex;align-items:center}
+.top,.flabel,.intro,.conditions,.dialogTop,.savedrow,footer{justify-content:space-between}
+#count{min-width:23px;text-align:center;font-size:.875rem;border-radius:6px;color:var(--light);background:#e6bd731c;padding:2px 4px}
+.panel{background:var(--base);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 25px #0000000e}
+.flabel{min-height:26px;margin:0 0 8px;gap:5px;white-space:nowrap}
+.flabel label{font-size:.96rem;gap:7px;color:#ecf1f4;letter-spacing:.035em;font-weight:550}
+.flabel label .ico{color:var(--gold);font-size:1rem}
+.flabel .textBtn,#weekday{font-size:.875rem;color:#b4c9d6}
+.textBtn{border:0;padding:2px 0;border-radius:3px;gap:4px}
+.flabel .textBtn:hover{background:transparent;color:var(--light);text-decoration:underline;text-underline-offset:4px}
+#weekday{margin-right:2px}
+.inline{gap:8px}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8;margin:0;padding:0;width:1rem;height:1rem}
+.soft{border-color:#43586a;background:#1b3141;padding:0 .91rem;font-size:.95rem;min-height:41px}
+#spring{width:52%;min-width:92px;padding-left:.5rem;padding-right:1.5rem;background-position:right .53rem center}
+#birth{flex:1;padding:0 .52rem}
+.degBox{position:relative}
+.degBox span{position:absolute;right:15px;top:6px;font-size:1.3rem;pointer-events:none}
+.conditions{flex-wrap:wrap;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line2);font-size:.94rem}
+#summary,#switches{gap:8px 22px;flex-wrap:wrap}
+#summary b{margin-right:.4em;color:var(--gold);font-weight:500}
+#switches label{gap:7px;cursor:pointer}
+#mtHelp,#dateErr,#report{color:#f5d8a2;background:#bea16510;border:1px solid #b492594d;padding:11px 15px;border-radius:8px;margin-top:12px;font-size:.94rem}
+#mtHelp .choice{margin:6px 7px 0 0;font-size:.9rem;padding:5px 9px;background:#163241;border:1px solid #486572;color:var(--ink)}
+#mtHelp .choice:hover{border-color:var(--gold)}
+.intro{margin:25px 0 16px;gap:16px}
+.datetext{color:var(--muted);font-size:.94rem}
+.primary{background:linear-gradient(115deg,#f0d49c,#e1b975);color:#162334;font-weight:650;padding:.64rem 1rem;font-size:.96rem;min-height:41px;box-shadow:0 3px 12px #0b141d20}
+button.primary:not(:disabled):hover{color:#0a1723;filter:brightness(1.08)}
+.g{color:var(--yes)}.b{color:var(--bad)}.w{color:var(--gold)}
+.pick[aria-pressed=true],.savedOn{color:var(--gold)}
+.pick[aria-pressed=true] svg,.savedOn svg{fill:currentColor}
+.empty{padding:42px 20px;text-align:center;line-height:1.8;color:var(--muted)}
+.empty button{display:flex;margin:12px auto 0;color:var(--light);border:1px solid var(--line2)}
+aside.detail{position:sticky;top:14px}
+.detail{--inset:clamp(18px,1.65vw,27px);background:#102331}
+.dhead{display:flex;align-items:center;min-height:126px;background:linear-gradient(110deg,#183343,#153344 45%,#1e4251 93%);isolation:isolate;position:relative;overflow:hidden;padding:18px var(--inset);border-bottom:1px solid #4760678f}
+.dhead .scene{z-index:-1;position:absolute;inset:0;width:100%;height:100%}
+.dial{position:absolute;right:4%;height:146px;width:146px;top:50%;transform:translateY(-50%);z-index:-1}
+.dtitle{display:flex;align-items:center;gap:14px;margin-bottom:7px}
+.dtitle h3{font:700 2.05rem/1.3 var(--serif);color:#f9e6bd;letter-spacing:.08em}
+.dtime{display:flex;align-items:center;gap:13px;color:#d5e3e9;font-size:1.02rem;letter-spacing:.03em}
+.dtime span+span{padding-left:13px;border-left:1px solid #8da1ac80}
+.detail .dnav{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:9px 12px;background:#122635;border-bottom:1px solid var(--line2)}
+.dnav button{gap:4px;font-size:.92rem;padding:8px 9px}
+.dnav .ico{width:1.12rem;height:1.12rem}
+.pchart{margin:16px var(--inset) 0}
+.prow{display:grid;grid-template-columns:4.3rem repeat(4,minmax(0,1fr));align-items:stretch}
+.prow>*{display:flex;align-items:center;justify-content:center;text-align:center;padding:5px 0;line-height:1.35}
+.prow>span:first-child{justify-content:flex-start;font-size:.93rem;color:#a9c0cd;white-space:nowrap}
+.prow>*:last-child{background:#d2b2710d}
+.prow.headingP{font-size:1.02rem;font-weight:560;color:#d5e3ed}
+.headingP>*{padding:8px 0 7px}
+.headingP>*:last-child{border-radius:8px 8px 0 0;color:var(--gold)}
+.prow.names>*:last-child{border-radius:0 0 8px 8px}
+.xnums .xn{font-size:1.34rem;font-weight:620;gap:4px}
+.xn small{font-size:.91rem;font-weight:500}
+.e水{color:#89c8ff}.e木{color:#79d8bc}.e金{color:#efc886}.e火{color:#ffa095}
+.prow.stems strong{font:700 clamp(1.85rem,2.23vw,2.26rem)/1.3 var(--serif);color:#fff1d5;padding-top:2px;padding-bottom:3px;letter-spacing:.035em}
+.prow.stems strong:last-child{color:#ffda91}
+.yuns span{font-size:1.29rem;color:#e2eaf0}
+.names span{font-size:.92rem;color:#c6d6df;flex-direction:column;gap:7px;padding:9px 0;white-space:nowrap}
+.names .smallgua{width:31px;height:29px;color:#cdb98d}
+.dsection{margin:16px var(--inset) 0;padding:16px 0 0;border-top:1px solid #364b5b}
+.dsection h4,.extra h4{font-size:1rem;display:flex;align-items:center;gap:8px;color:#f1d098;letter-spacing:.045em;font-weight:600;margin-bottom:9px}
+.dsection .prow{margin:0;line-height:1.6}
+.dsection .prow>*:last-child{background:transparent}
+.dsection .prow span{font-size:.99rem}
+.dsection .prow span:first-child{font-size:.91rem}
+.landcomp{display:flex;flex-wrap:wrap;gap:5px 18px;border-top:1px dashed var(--line2);margin-top:6px;padding-top:10px;color:#bcd2dd;font-size:.92rem}
+.landcomp b{font-weight:550;margin-left:7px}
+.muted,.muted b{color:var(--muted)}
+.extra{margin:14px var(--inset) 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;background:#ba98591b;border:1px solid #b3915640;color:#f1d397;font-size:.9rem;padding:5px 10px;border-radius:6px}
+details summary{cursor:pointer;color:#e5d0a8;font-size:.96rem;line-height:1.5;padding:10px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"";border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;width:7px;height:7px;transform:rotate(45deg);margin:0 5px 3px 0;flex-shrink:0}
+details[open] summary:after{transform:rotate(225deg);margin:3px 5px 0 0}
+.extra details{border-top:1px solid var(--line);padding-top:1px}
+.extra details:last-child summary{padding-bottom:4px}
+.extra .chips{margin:4px 0 13px}
+.extra p{font-size:.92rem;line-height:1.7;color:#b9cdd9;margin:9px 0}
+table{width:100%;border-collapse:collapse;line-height:1.6;text-align:left;font-size:.94rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 5px;vertical-align:middle}
+th{font-weight:500;color:#acbfcc}
+td:first-child,th:first-child{padding-left:0;white-space:nowrap}
+.extra td,.extra th{font-size:.9rem}
+footer{font-size:.88rem;color:#94aab9;flex-wrap:wrap;gap:4px 20px;padding:28px 0 36px}
+
+
+dialog{background:#102331;border:1px solid #3f5665;border-radius:16px;padding:0;color:var(--ink);width:min(650px,94vw);max-width:94vw;max-height:90dvh;overscroll-behavior:contain;box-shadow:0 30px 100px #0006}
+dialog::backdrop{background:#030a12be;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogTop{padding:13px 18px 13px 24px;border-bottom:1px solid var(--line2);background:#142a39;position:sticky;top:0;z-index:2}
+.dialogTop h2{font-size:1.25rem;color:var(--light)}
+.dialogTop button{padding:8px}
+.dialogContent{padding:21px 24px;color:#d4e2ea}
+.dialogContent p{line-height:1.8;margin:0 0 13px}
+.dialogContent .muted{font-size:.88rem;margin-top:10px}
+.dialogContent h3{font-size:1.08rem;color:var(--light);font-weight:650;margin:22px 0 9px}
+.dialogContent h3:first-child{margin-top:0}
+.rules ul{padding:0 0 0 1.25rem;line-height:1.8}
+.rules table{margin-bottom:15px}
+.rules summary{padding-bottom:0}
+#keyGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#keyGrid>span{text-align:center;padding:7px 0;background:var(--ground);border-radius:6px}
+#lookUp{max-height:350px;overflow:auto;margin:12px 0}
+#lookUp th{position:sticky;top:0;background:#162b3b}
+.savedrow{gap:11px;flex-wrap:wrap;padding:17px 0;border-top:1px solid var(--line2)}
+.savedrow strong{font-size:1.02rem}
+.savedrow small{color:var(--muted);font-size:.89rem;display:block;margin:5px 0}
+.savedrow .pill{font-size:.91rem;min-height:26px;margin-left:10px}
+.savedrow .savedgz{font-size:1.22rem;letter-spacing:.06em;color:var(--light)}
+.dialogActions{margin-top:12px;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+#mobileD{width:min(560px,96vw);max-width:96vw}
+@media print{
+ @page{size:A4 portrait;margin:11mm 10mm}
+ :root{color-scheme:light}
+ body{background:white!important;color:black!important;font-size:10pt;min-height:0}
+ #printArea{display:block!important}
+ body>header,body>main,body>dialog,body>svg{display:none!important}
+ #printArea h1{font:700 16pt var(--serif);margin-bottom:5pt;color:#112239;letter-spacing:.035em}
+ #printArea p{margin:4pt 0;line-height:1.45}#printArea table{font-size:9pt;line-height:1.3;text-align:center;color:#141414;table-layout:fixed;margin:10pt 0 7pt}
+ #printArea td,#printArea th{padding:3pt 1pt;border:.6pt solid #9ba7b3}
+ #printArea tr{break-inside:avoid}
+ #printArea th{color:#152738;font-weight:bold}
+ #printArea td strong{display:block;font-size:12pt;font-weight:650}
+ #printArea td small{display:block;font-size:8pt}
+ #printArea tr>:first-child{width:15%}#printArea tr>:nth-child(6),#printArea tr>:nth-child(7){width:17%}
+}
+
+:root{--ground:#08121f;--ink:#e8edf0;--muted:#adbac2;--gold:#dec082;--line:#334658;--line2:#435d74;--light:#f5dfaa;--blue:#b4d9e6;--wmax:1520px}
+body{background:radial-gradient(ellipse 73% 38rem at 76% 0,#203b50 0,transparent 85%),var(--ground);line-height:1.6}
+.wrap{width:min(96%,var(--wmax))}
+.top{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;letter-spacing:.07em;flex-wrap:wrap}
+.brand{font-size:.93rem;letter-spacing:.07em;font-weight:700;gap:6px;color:var(--gold)}
+.subtle{color:var(--muted);font-size:.9rem}
+.hero{padding:29px 0 20px;display:flex;justify-content:space-between;gap:20px;align-items:end}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(1.7rem,3.5vw,2.75rem);letter-spacing:.06em;margin:.26rem 0 .54rem;line-height:1.5}
+.hero p{color:var(--muted);max-width:700px}
+.mark{font-size:3.8rem;line-height:1;color:#9d875d;opacity:.35;font-family:serif}
+.panel:not(.detail){background:linear-gradient(135deg,#182c3df5,#0f1e2df5);border-color:#35495c;box-shadow:0 10px 35px #0002}
+.controls{padding:18px;display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.flabel label{font-size:.9rem;color:var(--muted);letter-spacing:.04em;font-weight:400}
+input,select,.controls button:not(.primary),nav button,.pick{background-color:#112336;border-color:#486078;color:var(--ink)}
+input[type=date]{min-width:178px;font-size:1.075rem}
+.dayfield{min-width:130px}.controls button{min-height:46px;padding:.58rem .88rem}
+.controls button:not(.primary):hover,nav button:hover,.pick:hover{border-color:var(--gold);background:#263848}
+.controls button.primary{background:var(--gold);border-color:var(--gold);color:#112030;font-size:1rem;margin-left:auto;font-weight:700}
+#dateErr{width:100%}
+.advanced{margin-top:12px;padding:0 18px}
+.advanced>summary{padding:13px 0;color:var(--blue);font-size:1.015rem;font-weight:600;justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.advanced>summary:after{display:none}.advanced>summary:before{content:"▸";font-size:1.1em;line-height:1}.advanced[open]>summary:before{content:"▾"}
+.advanced[open] #closedSummary{display:none}#closedSummary{font-size:.92rem;color:var(--gold);font-weight:450}
+.advance-grid{display:grid;grid-template-columns:minmax(210px,255px) minmax(162px,210px) minmax(195px,280px);gap:18px;align-items:end}
+.flabel{min-height:22px;margin:0;gap:12px}
+.textBtn{color:var(--blue)!important}
+.guide{padding:13px 0 16px;color:var(--muted);font-size:.91rem}
+#mtHelp .choice{display:inline-flex;flex-wrap:wrap;gap:2px 10px;white-space:normal}
+.note{margin:16px 0;color:#cbd4d8;background:#17293b;border-left:3px solid #aa884d;border-radius:4px;padding:10px 14px;font-size:.945rem;line-height:1.65}
+.note b{color:#f2dfb5}
+.intro{margin:24px 0 14px;align-items:end;flex-wrap:wrap}
+.heading{display:block}
+nav,.filters{gap:7px;flex-wrap:wrap}
+nav button{font-size:.9rem;padding:.42rem .67rem;min-height:38px;gap:6px}
+nav .ico{height:1rem;width:1rem}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:#f6dfaa}
+.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(415px,1fr);gap:18px;align-items:start}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.hour-card{padding:15px;min-width:0}
+.hour-card.multi{grid-column:1/-1}
+.hour-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.hour-name{color:var(--gold);font-size:1.84rem;line-height:1;font-family:var(--serif);font-weight:700}
+.hour-title{font-size:1.08rem;font-weight:680}
+.hour-time{font-size:.88rem;color:var(--muted)}
+.hour-head .badge{margin-left:auto}
+.badge{display:inline-flex;padding:3px 8px;border-radius:6px;font-size:.875rem;white-space:nowrap;font-weight:550}
+.badge.g{color:#88dbbc;background:#143d37}.badge.b{color:#ffc38e;background:#4a302c}.neutral{color:#c2d2db;background:#273b4a}
+.segments{display:grid;gap:12px}
+.multi .segments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg{background:#0c1b29;border-radius:10px;border:1px solid #30485a;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.seg.current{border-color:#d5b376;box-shadow:inset 0 0 0 1px #d5b37618;background:#10212d}
+.seg:hover{border-color:#af9566}
+button.rowButton{display:block;width:100%;padding:11px 12px 3px;text-align:left;white-space:normal;line-height:1.45}
+button.rowButton:not(:disabled):hover{background:#ffffff03;color:inherit}
+.seg-time{font-size:.92rem;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 9px}
+.pillar{display:flex;flex-direction:column;align-items:center;background:#162b3d;border-radius:7px;text-align:center;padding:7px 1px;min-width:0}
+.pillar .label{font-size:.9rem;color:var(--muted);margin-bottom:4px}
+.pillar .gz{font-size:1.53rem;font-weight:700;color:#f5dfaa;line-height:1.43;margin-bottom:1px;letter-spacing:.03em}
+.pillar .sub{font-size:.88rem;white-space:nowrap;line-height:1.45}
+.pillar .sub:last-child{color:#d0dae0}
+.rline{display:grid;grid-template-columns:1.32fr repeat(4,1fr);text-align:center;align-items:center;color:#d2dde2;font-size:.92rem;line-height:1.72}
+.rlabel{font-size:.875rem;color:var(--muted);text-align:left}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.tag{font-size:.86rem;line-height:1.45;color:#f1d999;background:#3c3626;border-radius:4px;padding:3px 6px}
+.tag.match{color:#afe4d5;background:#183d3c}
+.seg-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:4px 12px 11px;border-top:1px solid #3145598a;padding-top:9px}
+.seg-bottom button{font-size:.875rem;gap:5px;min-height:34px}
+.read-detail{padding:4px 0;text-align:left;color:var(--blue)}
+.pick{padding:4px 8px}
+.pick[aria-pressed=true]{color:var(--gold);border-color:#a48a5a}
+.empty{grid-column:1/-1}
+aside.detail{max-height:calc(100dvh - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#385267 transparent}
+.dhead{min-height:150px}
+.dial{right:2.5%;width:140px;height:140px}
+.names span{white-space:normal}
+.detail{--inset:clamp(16px,1.4vw,24px)}
+@media(min-width:1440px){.dhead{min-height:164px}.dial{height:154px;width:154px}}
+@media(max-width:1220px){
+ .layout{grid-template-columns:minmax(0,1.1fr) minmax(395px,1fr)}
+ .hours,.multi .segments{grid-template-columns:1fr}
+ .hour-card{padding:14px}
+ .pillar .gz{font-size:1.55rem}
+ .dhead{min-height:143px}.dial{height:134px;width:134px}
+}
+@media(max-width:1020px){
+ .wrap{width:95%}.layout{display:block}.hours{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .multi .segments{grid-template-columns:repeat(2,minmax(0,1fr))}
+ aside.detail{display:none}
+ .dnav{position:sticky;top:0;z-index:2}
+ .intro{align-items:start;gap:11px}
+ .advanced,.controls{padding-inline:15px}
+ .controls{gap:10px}
+ .controls button{padding:.5rem .67rem}
+ .advance-grid{gap:12px;grid-template-columns:1.24fr 1fr 1.16fr}
+ .seg-bottom{margin-inline:10px}
+ .hero{padding-block:20px 17px}
+}
+@media(max-width:784px){
+ .top{font-size:.88rem;gap:7px}.subtle{font-size:.82rem}.brand{font-size:.88rem}
+ nav button{font-size:.875rem;padding:.4rem .56rem}
+ .controls{display:grid;grid-template-columns:1fr 1fr 1fr}
+ .date-field{grid-column:span 2}.dayfield{grid-column:3;grid-row:1;min-width:0}
+ .controls #query{grid-column:1/-1;width:100%}
+ #dateErr{grid-column:1/-1}
+ .advance-grid{grid-template-columns:1fr 1fr}.pplfield{grid-column:span 2}
+ .hours,.multi .segments{grid-template-columns:minmax(0,1fr)}
+ .hour-card{padding:14px}
+ .flabel,.conditions{gap:8px}
+ .hero .mark{font-size:2.9rem}
+ .hero p{font-size:.93rem}
+ .guide{font-size:.89rem}
+ .seg-bottom{margin-inline:12px}
+}
+@media(max-width:555px){
+ .wrap{width:94%}.brand span,.subtle span,.mark,.hero .eyebrow{display:none}
+ .top{padding:11px 0}.hero{padding:15px 0}.hero h1{font-size:1.8rem;margin:0 0 .32rem}.hero p{font-size:.9rem}
+ .controls{padding:12px;gap:9px;grid-template-columns:1fr 1fr minmax(6.85rem,1fr)}.controls button{padding:.45rem .39rem;gap:1px}
+ .date-field input{min-width:0;width:100%;font-size:1rem;padding-inline:8px}
+ .dayfield select{padding:0 1.27rem 0 .42rem;background-position:right .39rem center;font-size:.94rem}
+ .field label,.flabel label{font-size:.88rem;letter-spacing:0}
+ .advanced{padding:0 12px}.advanced>summary{padding:11px 0;font-size:.96rem}
+ .advanced select{background-position:right .55rem center;padding-left:.57rem;padding-right:1.5rem}
+ .advance-grid{gap:12px 10px}
+ #reset .ico{display:none}
+ .guide{padding-block:10px 12px;font-size:.875rem}
+ .note{font-size:.9rem;margin-top:12px;line-height:1.6;padding:9px 12px}
+ .intro{margin-top:18px}
+ .filters{width:100%}
+ nav,.filters{gap:5px}
+ nav button{padding:.4rem .5rem;gap:3px;min-height:37px}
+ .intro h2{font-size:1.3rem}.datetext{font-size:.9rem}
+ .hour-card{padding:11px}.hour-head{gap:8px}.hour-name{font-size:1.6rem}
+ .hour-time{font-size:.85rem}
+ .seg-bottom{margin-inline:9px}
+ button.rowButton{padding-inline:9px}
+ .pillars{gap:4px}.pillar .gz{font-size:1.36rem}
+ .pillar .sub{font-size:.85rem}.rline{font-size:.9rem}
+ #summary{align-items:flex-start;gap:5px;flex-direction:column}
+ .dialogContent{padding:15px}
+ #mobileD{max-height:94dvh}
+ .dtitle h3{font-size:1.9rem}.detail{--inset:13px}
+ .dhead{min-height:128px}.dial{width:118px;height:118px;right:2%}
+ .dtime{font-size:.915rem;gap:7px}.dtime span+span{padding-left:7px}
+ .prow{grid-template-columns:3.45rem repeat(4,minmax(0,1fr))}
+ .prow>span:first-child,.dsection .prow span:first-child{font-size:.86rem}
+ .prow.stems strong{font-size:1.68rem}
+ .xnums .xn{font-size:1.23rem}.extra th,.extra td,.names span{font-size:.875rem}
+ .dnav button{padding-inline:4px}
+}
+@media(max-width:390px){
+ nav button .ico{display:none}.hour-head .hour-time{font-size:.798rem}.hour-name{font-size:1.4rem}
+ .advanced select,.controls button,.field select{font-size:.93rem}
+ .controls .field label{font-size:.84rem}
+ .flabel{gap:4px}.flabel .textBtn{font-size:.84rem}
+ .seg-bottom button{font-size:.855rem}.read-detail .ico,.controls .ico{display:none}
+ .dtime{display:block}.dtime span+span{display:block;padding:0;border:0}
+ .prow.stems strong{font-size:1.55rem}
+ .dnav button{font-size:.875rem;gap:1px}
+}
+@media(max-width:353px){
+ .advance-grid{display:flex;flex-direction:column;align-items:stretch}
+ .dayfield select{padding-inline:.25rem 1.1rem;background-position:right .2rem center}
+ .controls{gap:6px;grid-template-columns:1fr 1fr 6.25rem}.controls button{padding-inline:2px}
+ .pillar .sub{font-size:.8rem}
+ .pillars{gap:3px}.pillar .gz{font-size:1.28rem}
+ .hour-head .hour-time{max-width:115px}
+ .dnav button .ico{display:none}.dnav button[data-close] .ico{display:inline}
+}
+
+
+/* 會員頁首限定樣式；原查詢介面和四柱字級不受共用工具樣式影響。 */
+html.auth-pending body{visibility:hidden}
+html.auth-ready body{visibility:visible}
+html.auth-pending::before{content:"正在確認會員資格…";display:block;position:fixed;inset:0;align-content:center;text-align:center;color:#dec082}
+.xkd-member-header{width:min(1280px,calc(100% - 40px));margin:auto;padding:38px 0 20px;text-align:center;position:relative;color:#f6eed9}
+.xkd-member-logo{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 10px;border-radius:17px;color:#17120a;font-size:1.72rem;font-weight:900;background:linear-gradient(145deg,#f6df91,#d5a63d);box-shadow:0 10px 28px rgba(224,184,78,.22)}
+.xkd-member-zone{color:#e0b84e;letter-spacing:.18em;font-size:.875rem;font-weight:800}
+.xkd-member-name{font-size:clamp(1.5rem,3.4vw,2.85rem);font-weight:900;line-height:1.25;margin:8px auto}
+.xkd-member-title{color:#b7c3d3;font-size:1rem;font-weight:600}
+.xkd-member-header .top-nav{border:1px solid rgba(115,132,176,.22);background:#080c18b8}
+.xkd-member-header .top-nav a{font-size:.93rem;font-weight:800;color:#b5c0d6;text-decoration:none;border:1px solid transparent;overflow-wrap:anywhere!important;word-break:normal!important}
+.xkd-member-header .top-nav a:hover{color:#f6eed9;border-color:#927a42;background:#d8b65415}
+.xkd-member-header .member-special-link{text-decoration:none}
+.xkd-member-header .member-session-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:10px 0 0  auto}
+.xkd-member-header .member-chip{font-size:.85rem;line-height:1.3}
+.xkd-member-header .member-chip small{color:#b7c3d3;font-size:.72rem}
+.xkd-member-header .member-admin-link,.xkd-member-header .member-logout-btn{border:1px solid #76643c;background:#0d1424;color:#f5dfaa;border-radius:999px;font-size:.8rem;padding:7px 11px;text-decoration:none}
+.xkd-home{margin:12px 0;display:flex;justify-content:flex-end}
+#daily-selection{scroll-margin-top:18px}
+@media(max-width:740px){.xkd-member-header{width:calc(100% - 24px);padding:18px 0 12px}.xkd-member-logo{width:48px;height:48px;font-size:1.4rem}.xkd-member-header .member-chip{min-width:0!important;width:auto!important;max-width:100%;text-align:center}.xkd-member-header .member-chip b{white-space:normal!important;overflow-wrap:anywhere}.xkd-home{justify-content:center}#daily-selection{scroll-margin-top:calc(var(--ts-live-banner-height,70px) + 16px)}}
+@media print{.xkd-member-header{display:none!important}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-.7 4 .25M15 9.25q2-1 4-.25"/></symbol>
+<symbol id="icon-save" viewBox="0 0 24 24"><path d="M5.5 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.5 5.5 21Z"/></symbol>
+<symbol id="icon-down" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 7V3h12v4M6 17H3V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8h-3M6 13h12v8H6zM17 10h1"/></symbol>
+<symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="icon-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2m3 0h2"/></symbol>
+<symbol id="icon-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></symbol>
+<symbol id="icon-mtn" viewBox="0 0 24 24"><path d="m2 19 8.5-15L19 19H2zm12.2-8.4L17 7l6 12h-4M7 10l3.5 2.5 3.4-2.5"/></symbol>
+<symbol id="icon-pan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/></symbol>
+<symbol id="icon-next" viewBox="0 0 24 24"><path d="M10 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M7 2v4m9-4v4M3 9h17m-1.4 9.6L22 22"/><circle cx="16" cy="16" r="4"/></symbol>
+<symbol id="icon-re" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.3 5M4 4v6h6"/></symbol>
+<symbol id="icon-bars" viewBox="0 0 24 24"><path d="M4 5h16M4 10h6m4 0h6M4 15h16M4 20h6m4 0h6"/></symbol>
+<symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+</defs></svg>
+<header class="system-header xkd-member-header">
+  <div class="xkd-member-logo" aria-hidden="true">卦</div>
+  <p class="xkd-member-zone">日課專區</p>
+  <p class="xkd-member-name">天書三式•丁一峰老師術數查詢系統</p>
+  <p class="xkd-member-title">三元玄空擇日（玄空大卦擇日法）</p>
+  <div class="xkd-home"><a class="member-home-link" href="member-tools.html">← 回到會員首頁</a></div>
+  <nav class="top-nav" aria-label="網站導覽">
+      <a href="index.html">流年祿馬貴人</a>
+      <a href="benming.html">個人流年祿馬貴人</a>
+      <a href="renming.html">六十甲子人命擇日</a>
+      <a href="renming-query.html">六十甲子年命擇日查詢</a>
+      <a href="zibai.html">流年紫白查詢</a>
+      <a href="dehu.html">逐日的呼查詢</a>
+      <a href="fourtime.html">四大吉時月表</a>
+      <a href="yongji.html">永吉造命課</a>
+      <a href="tongshu.html">通書六十甲子造命</a>
+      <a href="liunian-rules.html">流年法說明</a>
+      <a href="benming-rules.html">個人流年法說明</a>
+      <a href="renming-rules.html">人命擇日說明</a>
+      <a href="rules.html">本版採用規則</a>
+      <a href="dehu-rules.html">的呼規則</a>
+    </nav>
+  <nav class="tool-subnav" aria-label="術數工具導覽">
+<a href="zhen-luma.html">真祿馬貴人</a>
+<a href="wenchang.html">文昌</a>
+<a href="caiwei.html">財位</a>
+<a href="taohua.html">桃花位</a>
+<a href="buzhen.html">流年佈陣用日</a>
+<a href="xicai-guihe.html">喜財貴人鶴神方</a>
+<a href="caiguan-shishen.html">財．官，十神相配</a>
+<a href="liufu.html">六富日查詢</a>
+<a href="bajie-sanqi.html">八節三奇</a>
+<a href="xuankong.html">玄空飛星</a>
+<a href="taixuan.html">太玄數計算</a>
+<a href="zibai-ymd.html">流年紫白飛星</a>
+</nav>
+  <section class="member-jishen-nav" aria-label="本命吉神與三元玄空擇日">
+  <a class="member-jishen-link member-special-link" href="benming-jishen.html#jiugong">
+    <span class="member-special-mark" aria-hidden="true">命</span>
+    <span class="member-special-text"><strong>本命真祿馬貴人</strong><small>文昌天官到方</small></span>
+    <span class="member-special-vip">VIP 專用</span><span class="member-special-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="member-jishen-link member-special-link" href="xuankong-date.html#daily-selection" aria-current="page">
+    <span class="member-special-mark" aria-hidden="true">卦</span>
+    <span class="member-special-text"><strong>三元玄空擇日（玄空大卦擇日法）</strong><small>每日十二時辰擇課</small></span>
+    <span class="member-special-vip">付費會員・VIP</span><span class="member-special-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+</header>
+<main class="wrap" id="daily-selection">
+  <div class="top">
+    <div class="brand">三元玄空擇日 <span>／ 十二時辰查詢</span></div>
+    <div class="subtle">臺灣時間 UTC+8 <span>・會員專區</span></div>
+  </div>
+  <header class="hero">
+    <div><div class="eyebrow">DAILY DATE SELECTION</div>
+    <h1>每日十二時辰擇課</h1>
+    <p>依六十甲子卦數與三元擇日規則，逐時查看四柱、生剋與吉格。</p></div>
+    <div class="mark" aria-hidden="true">☰</div>
+  </header>
+  <section class="panel controls" aria-label="查詢條件">
+    <div class="field date-field"><label for="queryDate">查詢日期</label><input type="date" id="queryDate" min="2026-01-01" max="2100-12-31" required></div>
+    <button id="prevDay" aria-label="前一天"><i data-ico="left"></i>前一天</button>
+    <button id="nextDay">後一天<i data-ico="right"></i></button>
+    <button id="today">今天</button>
+    <div class="field dayfield"><label for="dayChange">日柱換日方式</label><select id="dayChange"><option value="00">00 時換日</option><option value="23">23 時換日</option></select></div>
+    <button class="primary" id="query">查詢時辰</button>
+    <div id="dateErr" role="alert" hidden>請選擇 2026 年 1 月 1 日至 2100 年 12 月 31 日之間的有效日期。</div>
+  </section>
+  <details class="panel advanced" id="advanced" open>
+    <summary>加入命主與坐山比較（可選）<span id="closedSummary"></span></summary>
+    <div class="advance-grid">
+      <div class="field pplfield">
+        <div class="flabel"><label for="person" id="personLabel">人命／仙命干支</label><button id="birthSwitch" class="textBtn" aria-pressed="false">依生年換算</button></div>
+        <select id="person" aria-label="人命年干支"><option value="">選擇年命干支</option></select>
+        <div class="inline" id="birthLine" hidden>
+          <input type="text" inputmode="numeric" id="birth" maxlength="4" placeholder="西元年" aria-label="出生西元年">
+          <select id="spring" aria-label="出生相對立春時間"><option value="after">立春後</option><option value="before">立春前</option></select>
+        </div>
+      </div>
+      <div class="field mtfield">
+        <div class="flabel"><label id="mountLabel" for="mount">坐山</label><button id="degSwitch" class="textBtn" aria-pressed="false">輸入坐度</button></div>
+        <select id="mount" aria-label="二十四山坐向"><option value="">選擇二十四山</option></select>
+        <div id="degreeLine" class="degBox" hidden><input id="degree" type="text" maxlength="12" placeholder="坐度 0–360" inputmode="decimal" aria-label="坐山度數"><span>°</span></div>
+      </div>
+      <div class="field guafield">
+        <div class="flabel"><label for="land">坐卦／玄空數</label><button id="reset" class="textBtn" title="清除人命與坐山"><i data-ico="re"></i>清除</button></div>
+        <select id="land" aria-label="坐卦或已知玄空數"></select>
+      </div>
+    </div>
+
+    <div class="conditions" id="conditions" hidden>
+      <div id="summary" aria-live="polite"></div>
+      <div id="switches">
+        <label id="dayLandWrap"><input type="checkbox" id="useDayLand" checked>日柱對坐山</label>
+        <label id="landPersonWrap"><input type="checkbox" id="useLandPerson" checked>坐山對人命</label>
+      </div>
+    </div>
+    <div id="mtHelp" role="status" hidden></div>
+    <p class="guide">人命可選年命干支或依生年換算。坐山可依實測坐度取卦，也可直接選擇已知的坐卦或玄空數。</p>
+  </details>
+  <div class="note" id="notice" role="status"></div>
+  <div class="intro" id="intro">
+    <div class="heading"><h2>每日十二時辰</h2><div class="datetext"><span id="solar"></span>　<span id="weekday"></span></div></div>
+    <nav aria-label="查詢工具">
+      <div class="filters" role="group" aria-label="時柱對日柱篩選">
+        <button data-filter="all" aria-pressed="true">顯示全部</button>
+        <button data-filter="hour" aria-pressed="false" title="只看時柱對日柱為生入、剋入或比和的時段">時對日進氣／比和</button>
+      </div>
+      <button id="rulesBtn"><i data-ico="book"></i>判讀規則</button>
+      <button id="favBtn"><i data-ico="save"></i>候選<span id="count">0</span></button>
+      <button id="export" title="匯出當日 CSV" aria-label="匯出當日 CSV"><i data-ico="down"></i>匯出 CSV</button>
+      <button id="print" title="列印當日四柱" aria-label="列印當日四柱"><i data-ico="print"></i>列印</button>
+    </nav>
+  </div>
+  <div id="content" class="layout">
+    <section id="hours" class="hours" aria-label="十二時辰四柱與主賓生剋"></section>
+
+    <aside class="panel detail" id="detail" aria-label="選定時段詳解"></aside>
+  </div>
+  <footer><span>臺灣時間 UTC+8　｜　2026 至 2100 年</span><span>人命、坐山及候選只在本頁處理，關閉後清除。</span></footer>
+</main>
+<dialog id="mobileD" aria-label="時課詳情"><div id="mobBody" class="detail"></div></dialog>
+<dialog id="favD" aria-labelledby="favTitle">
+ <div class="dialogTop"><h2 id="favTitle">候選時段</h2><button data-close aria-label="關閉候選"><i data-ico="close"></i></button></div>
+ <div class="dialogContent"><p>保留加入時的日期、換日方式與人命、坐山條件。點選「查看」可還原該次排盤。</p>
+ <div id="savedList"></div><div class="dialogActions"><button id="clearSaved" class="soft">清除全部</button><button class="primary" id="downloadSaved"><i data-ico="down"></i>匯出候選 CSV</button></div></div>
+</dialog>
+<dialog id="rulesD" aria-labelledby="ruleTitle">
+  <div class="dialogTop"><h2 id="ruleTitle">判讀規則</h2><button data-close aria-label="關閉判讀規則"><i data-ico="close"></i></button></div>
+  <div class="dialogContent rules">
+    <h3>先分主賓，再看進退</h3>
+    <p>賓生主為生入，賓剋主為剋入，皆為進氣。主生賓為生出，主剋賓為剋出，皆為退氣。五行相同為比和。</p>
+    <table><thead><tr><th>比較項目</th><th>主</th><th>賓</th></tr></thead><tbody>
+    <tr><td>日課內部</td><td>日柱</td><td>年、月、時柱</td></tr>
+    <tr><td>日課對人命</td><td>人命（仙命）</td><td>年、月、日、時柱</td></tr>
+    <tr><td>坐山對人命</td><td>人命（仙命）</td><td>坐山</td></tr>
+    <tr><td>日柱對坐山</td><td>坐山</td><td>日柱</td></tr></tbody></table>
+    <p>「時對日進氣／比和」只篩選時柱對日柱為生入、剋入或比和的時段。各柱分開判讀，四柱吉格及單柱配對另列。</p>
+    <p>選人命後，四柱分別與人命比較。選坐山後，可勾選要顯示的「日柱對坐山」與「坐山對人命」。</p>
+    <h3>六十甲子、玄空數與卦運</h3>
+    <p>甲子取坤為地、甲午取乾為天、庚寅取離為火、庚申取坎為水，排除地雷復、天風姤、澤火革、山水蒙。四柱與人命均用同一張六十甲子表。</p>
+    <p>玄空數取重卦上卦，按先天八卦配洛書數，依河圖數定五行。上下卦由初爻起逐爻比較，同取陰、異取陽，再配數得卦運。例如戊子水雷屯，上坎取 7 火，上下相較為兌，得四運。</p>
+    <div id="keyGrid"></div>
+    <details><summary>查六十甲子配卦表</summary><div id="lookUp"></div></details>
+    <h3>玄空數、卦運分判吉格</h3>
+    <p>四柱數值完全一致，才列各自的一卦純清。四柱僅見指定的一對數且兩數皆有，列為四柱配組。年、月、時三柱都與日柱成對時，再註明「三柱皆合日」。單一柱與日柱的配對另外列出。</p>
+    <ul><li>玄空合生成與卦運合生成取 1、6，2、7，3、8，4、9。</li>
+    <li>陰陽對待合十取 1、9，2、8，3、7，4、6。卦運合十挨星以日柱卦運定星名。</li>
+    <li>玄空卦氣相通取 1、4 或 2、3 合五，6、9 或 7、8 合十五。</li>
+    <li>卦運顛倒挨星限一三、二四、六八、七九。</li></ul>
+    <h3>人命與坐山怎麼填</h3>
+    <p>人命直接選出生年干支，或輸入西元生年並指定立春前後。立春前按前一年換算，交節時刻起算新年。若已知年命，直接用干支即可。</p>
+    <p>坐山可選二十四山後指定坐卦，或直接輸入坐度。若已知坐卦或玄空數，也可單獨選取。坐度指坐方，向方須先加減 180°。同山可能跨卦，未定坐卦時請核對羅盤。</p>
+    <p>坐度採先天圓圖，正北 0°，順時針，每山 15°，每卦 5.625°，子線為坤復交界，午線為乾姤交界。以完整圓圖定位，四個排除卦不自動代入。壓線時請自行核定。盤式不同可改用已知玄空數。</p>
+    <h3>時制與資料</h3>
+    <p>以臺灣時間計，立春換年，十二節換月。分段以起始時刻為準，不含結束時刻。00 時換日沿用原表的日干起時，23 時換日則晚子用次日日柱及其子時。農曆僅供顯示。</p>
+    <p>依六十甲子速查表及《三元玄空六十四卦擇日應用》第 368–370 頁與手寫註記整理。採原版所附氣象署節時（2026、2027 年十二節與 2028 年小寒、立春），其餘依既有玄空大卦資料庫節時。坐度參照<a href="https://read01.com/ggMAPBd.html" target="_blank" rel="noopener noreferrer">先天圓圖卦序</a>。本頁判斷限於上述規則。</p>
+    <button id="example" class="primary">查看丁未四柱範例</button>
+    <p class="muted">切換至 2027 年 7 月 27 日未時，暫不帶入坐山及人命。候選紀錄保留。</p>
+  </div>
+</dialog>
+<section id="printArea"></section>
+<noscript>請在瀏覽器啟用 JavaScript 後查詢。</noscript>
+<script>
+(() => {
+  function initialize() {
+'use strict';
+const SOURCE={"table":[["甲子","坤為地",1,1],["乙丑","火雷噬嗑",3,6],["丙寅","風火家人",2,4],["丁卯","山澤損",6,9],["戊辰","天澤履",9,6],["己巳","雷天大壯",8,2],["庚午","雷風恆",8,9],["辛未","天水訟",9,3],["壬申","地水師",1,7],["癸酉","風山漸",2,7],["甲戌","水山蹇",7,2],["乙亥","火地晉",3,3],["丙子","山雷頤",6,3],["丁丑","澤雷隨",4,7],["戊寅","雷火豐",8,6],["己卯","水澤節",7,8],["庚辰","地天泰",1,9],["辛巳","火天大有",3,7],["壬午","巽為風",2,1],["癸未","澤水困",4,8],["甲申","火水未濟",3,9],["乙酉","天山遯",9,4],["丙戌","艮為山",6,1],["丁亥","雷地豫",8,8],["戊子","水雷屯",7,4],["己丑","天雷無妄",9,2],["庚寅","離為火",3,1],["辛卯","風澤中孚",2,3],["壬辰","山天大畜",6,4],["癸巳","澤天夬",4,6],["甲午","乾為天",9,1],["乙未","水風井",7,6],["丙申","雷水解",8,4],["丁酉","澤山咸",4,9],["戊戌","地山謙",1,6],["己亥","風地觀",2,2],["庚子","風雷益",2,9],["辛丑","地火明夷",1,3],["壬寅","天火同人",9,7],["癸卯","雷澤歸妹",8,7],["甲辰","火澤睽",3,2],["乙巳","水天需",7,3],["丙午","澤風大過",4,3],["丁未","山風蠱",6,7],["戊申","風水渙",2,6],["己酉","火山旅",3,8],["庚戌","天地否",9,9],["辛亥","水地比",7,7],["壬子","震為雷",8,1],["癸丑","山火賁",6,8],["甲寅","水火既濟",7,9],["乙卯","地澤臨",1,4],["丙辰","兌為澤",4,1],["丁巳","風天小畜",2,8],["戊午","火風鼎",3,4],["己未","地風升",1,2],["庚申","坎為水",7,1],["辛酉","雷山小過",8,3],["壬戌","澤地萃",4,4],["癸亥","山地剝",6,6]],"terms":[["2026-01-05","16:23","小寒"],["2026-01-20","09:44","大寒"],["2026-02-04","04:02","立春"],["2026-02-18","23:51","雨水"],["2026-03-05","21:59","驚蟄"],["2026-03-20","22:45","春分"],["2026-04-05","02:40","清明"],["2026-04-20","09:39","穀雨"],["2026-05-05","19:49","立夏"],["2026-05-21","08:36","小滿"],["2026-06-05","23:48","芒種"],["2026-06-21","16:24","夏至"],["2026-07-07","09:57","小暑"],["2026-07-23","03:13","大暑"],["2026-08-07","19:43","立秋"],["2026-08-23","10:18","處暑"],["2026-09-07","22:41","白露"],["2026-09-23","08:05","秋分"],["2026-10-08","14:29","寒露"],["2026-10-23","17:37","霜降"],["2026-11-07","17:52","立冬"],["2026-11-22","15:23","小雪"],["2026-12-07","10:52","大雪"],["2026-12-22","04:50","冬至"],["2027-01-05","22:10","小寒"],["2027-01-20","15:29","大寒"],["2027-02-04","09:46","立春"],["2027-02-19","05:33","雨水"],["2027-03-06","03:40","驚蟄"],["2027-03-21","04:24","春分"],["2027-04-05","08:17","清明"],["2027-04-20","15:17","穀雨"],["2027-05-06","01:25","立夏"],["2027-05-21","14:18","小滿"],["2027-06-06","05:26","芒種"],["2027-06-21","22:10","夏至"],["2027-07-07","15:37","小暑"],["2027-07-23","09:04","大暑"],["2027-08-08","01:27","立秋"],["2027-08-23","16:14","處暑"],["2027-09-08","04:28","白露"],["2027-09-23","14:01","秋分"],["2027-10-08","20:17","寒露"],["2027-10-23","23:32","霜降"],["2027-11-07","23:39","立冬"],["2027-11-22","21:16","小雪"],["2027-12-07","16:38","大雪"],["2027-12-22","10:42","冬至"],["2028-01-06","03:55","小寒"],["2028-01-20","21:21","大寒"],["2028-02-04","15:31","立春"],["2028-02-19","11:26","雨水"],["2028-03-05","09:24","驚蟄"],["2028-03-20","10:17","春分"],["2028-04-04","14:03","清明"],["2028-04-19","21:09","穀雨"],["2028-05-05","07:12","立夏"],["2028-05-20","20:09","小滿"],["2028-06-05","11:16","芒種"],["2028-06-21","04:02","夏至"],["2028-07-06","21:30","小暑"],["2028-07-22","14:53","大暑"],["2028-08-07","07:21","立秋"],["2028-08-22","22:00","處暑"],["2028-09-07","10:22","白露"],["2028-09-22","19:45","秋分"],["2028-10-08","02:08","寒露"],["2028-10-23","05:13","霜降"],["2028-11-07","05:27","立冬"],["2028-11-22","02:54","小雪"],["2028-12-06","22:24","大雪"],["2028-12-21","16:19","冬至"],["2029-01-05","09:41","小寒"],["2029-01-20","03:00","大寒"],["2029-02-03","21:20","立春"],["2029-02-18","17:07","雨水"],["2029-03-05","15:17","驚蟄"],["2029-03-20","16:01","春分"],["2029-04-04","19:58","清明"],["2029-04-20","02:55","穀雨"],["2029-05-05","13:07","立夏"],["2029-05-21","01:55","小滿"],["2029-06-05","17:09","芒種"],["2029-06-21","09:48","夏至"],["2029-07-07","03:22","小暑"],["2029-07-22","20:42","大暑"],["2029-08-07","13:11","立秋"],["2029-08-23","03:51","處暑"],["2029-09-07","16:11","白露"],["2029-09-23","01:38","秋分"],["2029-10-08","07:58","寒露"],["2029-10-23","11:08","霜降"],["2029-11-07","11:16","立冬"],["2029-11-22","08:49","小雪"],["2029-12-07","04:13","大雪"],["2029-12-21","22:14","冬至"],["2030-01-05","15:30","小寒"],["2030-01-20","08:54","大寒"],["2030-02-04","03:08","立春"],["2030-02-18","22:59","雨水"],["2030-03-05","21:03","驚蟄"],["2030-03-20","21:52","春分"],["2030-04-05","01:41","清明"],["2030-04-20","08:43","穀雨"],["2030-05-05","18:46","立夏"],["2030-05-21","07:41","小滿"],["2030-06-05","22:44","芒種"],["2030-06-21","15:31","夏至"],["2030-07-07","08:55","小暑"],["2030-07-23","02:24","大暑"],["2030-08-07","18:47","立秋"],["2030-08-23","09:36","處暑"],["2030-09-07","21:52","白露"],["2030-09-23","07:26","秋分"],["2030-10-08","13:45","寒露"],["2030-10-23","17:00","霜降"],["2030-11-07","17:08","立冬"],["2030-11-22","14:44","小雪"],["2030-12-07","10:07","大雪"],["2030-12-22","04:09","冬至"],["2031-01-05","21:23","小寒"],["2031-01-20","14:47","大寒"],["2031-02-04","08:58","立春"],["2031-02-19","04:50","雨水"],["2031-03-06","02:51","驚蟄"],["2031-03-21","03:40","春分"],["2031-04-05","07:28","清明"],["2031-04-20","14:31","穀雨"],["2031-05-06","00:35","立夏"],["2031-05-21","13:27","小滿"],["2031-06-06","04:35","芒種"],["2031-06-21","21:17","夏至"],["2031-07-07","14:48","小暑"],["2031-07-23","08:10","大暑"],["2031-08-08","00:42","立秋"],["2031-08-23","15:23","處暑"],["2031-09-08","03:50","白露"],["2031-09-23","13:15","秋分"],["2031-10-08","19:42","寒露"],["2031-10-23","22:49","霜降"],["2031-11-07","23:05","立冬"],["2031-11-22","20:32","小雪"],["2031-12-07","16:02","大雪"],["2031-12-22","09:55","冬至"],["2032-01-06","03:16","小寒"],["2032-01-20","20:31","大寒"],["2032-02-04","14:48","立春"],["2032-02-19","10:32","雨水"],["2032-03-05","08:40","驚蟄"],["2032-03-20","09:21","春分"],["2032-04-04","13:17","清明"],["2032-04-19","20:14","穀雨"],["2032-05-05","06:25","立夏"],["2032-05-20","19:15","小滿"],["2032-06-05","10:28","芒種"],["2032-06-21","03:08","夏至"],["2032-07-06","20:40","小暑"],["2032-07-22","14:04","大暑"],["2032-08-07","06:32","立秋"],["2032-08-22","21:18","處暑"],["2032-09-07","09:37","白露"],["2032-09-22","19:10","秋分"],["2032-10-08","01:30","寒露"],["2032-10-23","04:46","霜降"],["2032-11-07","04:54","立冬"],["2032-11-22","02:31","小雪"],["2032-12-06","21:53","大雪"],["2032-12-21","15:55","冬至"],["2033-01-05","09:08","小寒"],["2033-01-20","02:32","大寒"],["2033-02-03","20:41","立春"],["2033-02-18","16:33","雨水"],["2033-03-05","14:32","驚蟄"],["2033-03-20","15:22","春分"],["2033-04-04","19:08","清明"],["2033-04-20","02:13","穀雨"],["2033-05-05","12:13","立夏"],["2033-05-21","01:10","小滿"],["2033-06-05","16:13","芒種"],["2033-06-21","09:01","夏至"],["2033-07-07","02:24","小暑"],["2033-07-22","19:52","大暑"],["2033-08-07","12:15","立秋"],["2033-08-23","03:01","處暑"],["2033-09-07","15:20","白露"],["2033-09-23","00:51","秋分"],["2033-10-08","07:13","寒露"],["2033-10-23","10:27","霜降"],["2033-11-07","10:41","立冬"],["2033-11-22","08:16","小雪"],["2033-12-07","03:44","大雪"],["2033-12-21","21:45","冬至"],["2034-01-05","15:04","小寒"],["2034-01-20","08:27","大寒"],["2034-02-04","02:41","立春"],["2034-02-18","22:30","雨水"],["2034-03-05","20:32","驚蟄"],["2034-03-20","21:17","春分"],["2034-04-05","01:06","清明"],["2034-04-20","08:03","穀雨"],["2034-05-05","18:09","立夏"],["2034-05-21","06:56","小滿"],["2034-06-05","22:06","芒種"],["2034-06-21","14:44","夏至"],["2034-07-07","08:17","小暑"],["2034-07-23","01:36","大暑"],["2034-08-07","18:09","立秋"],["2034-08-23","08:47","處暑"],["2034-09-07","21:13","白露"],["2034-09-23","06:39","秋分"],["2034-10-08","13:07","寒露"],["2034-10-23","16:16","霜降"],["2034-11-07","16:33","立冬"],["2034-11-22","14:04","小雪"],["2034-12-07","09:36","大雪"],["2034-12-22","03:33","冬至"],["2035-01-05","20:55","小寒"],["2035-01-20","14:14","大寒"],["2035-02-04","08:31","立春"],["2035-02-19","04:16","雨水"],["2035-03-06","02:21","驚蟄"],["2035-03-21","03:02","春分"],["2035-04-05","06:53","清明"],["2035-04-20","13:48","穀雨"],["2035-05-05","23:54","立夏"],["2035-05-21","12:43","小滿"],["2035-06-06","03:50","芒種"],["2035-06-21","20:33","夏至"],["2035-07-07","14:01","小暑"],["2035-07-23","07:28","大暑"],["2035-08-07","23:54","立秋"],["2035-08-23","14:44","處暑"],["2035-09-08","03:02","白露"],["2035-09-23","12:38","秋分"],["2035-10-08","18:57","寒露"],["2035-10-23","22:16","霜降"],["2035-11-07","22:23","立冬"],["2035-11-22","20:03","小雪"],["2035-12-07","15:25","大雪"],["2035-12-22","09:30","冬至"],["2036-01-06","02:43","小寒"],["2036-01-20","20:11","大寒"],["2036-02-04","14:19","立春"],["2036-02-19","10:14","雨水"],["2036-03-05","08:11","驚蟄"],["2036-03-20","09:02","春分"],["2036-04-04","12:46","清明"],["2036-04-19","19:50","穀雨"],["2036-05-05","05:49","立夏"],["2036-05-20","18:44","小滿"],["2036-06-05","09:46","芒種"],["2036-06-21","02:32","夏至"],["2036-07-06","19:57","小暑"],["2036-07-22","13:22","大暑"],["2036-08-07","05:48","立秋"],["2036-08-22","20:32","處暑"],["2036-09-07","08:54","白露"],["2036-09-22","18:23","秋分"],["2036-10-08","00:48","寒露"],["2036-10-23","03:58","霜降"],["2036-11-07","04:14","立冬"],["2036-11-22","01:45","小雪"],["2036-12-06","21:16","大雪"],["2036-12-21","15:12","冬至"],["2037-01-05","08:34","小寒"],["2037-01-20","01:53","大寒"],["2037-02-03","20:11","立春"],["2037-02-18","15:58","雨水"],["2037-03-05","14:06","驚蟄"],["2037-03-20","14:50","春分"],["2037-04-04","18:44","清明"],["2037-04-20","01:40","穀雨"],["2037-05-05","11:49","立夏"],["2037-05-21","00:35","小滿"],["2037-06-05","15:46","芒種"],["2037-06-21","08:22","夏至"],["2037-07-07","01:55","小暑"],["2037-07-22","19:12","大暑"],["2037-08-07","11:43","立秋"],["2037-08-23","02:22","處暑"],["2037-09-07","14:45","白露"],["2037-09-23","00:13","秋分"],["2037-10-08","06:37","寒露"],["2037-10-23","09:49","霜降"],["2037-11-07","10:04","立冬"],["2037-11-22","07:38","小雪"],["2037-12-07","03:07","大雪"],["2037-12-21","21:07","冬至"],["2038-01-05","14:26","小寒"],["2038-01-20","07:48","大寒"],["2038-02-04","02:03","立春"],["2038-02-18","21:52","雨水"],["2038-03-05","19:55","驚蟄"],["2038-03-20","20:40","春分"],["2038-04-05","00:29","清明"],["2038-04-20","07:28","穀雨"],["2038-05-05","17:31","立夏"],["2038-05-21","06:22","小滿"],["2038-06-05","21:25","芒種"],["2038-06-21","14:09","夏至"],["2038-07-07","07:32","小暑"],["2038-07-23","00:59","大暑"],["2038-08-07","17:21","立秋"],["2038-08-23","08:10","處暑"],["2038-09-07","20:26","白露"],["2038-09-23","06:02","秋分"],["2038-10-08","12:21","寒露"],["2038-10-23","15:40","霜降"],["2038-11-07","15:50","立冬"],["2038-11-22","13:31","小雪"],["2038-12-07","08:56","大雪"],["2038-12-22","03:02","冬至"],["2039-01-05","20:16","小寒"],["2039-01-20","13:43","大寒"],["2039-02-04","07:52","立春"],["2039-02-19","03:45","雨水"],["2039-03-06","01:43","驚蟄"],["2039-03-21","02:32","春分"],["2039-04-05","06:15","清明"],["2039-04-20","13:17","穀雨"],["2039-05-05","23:18","立夏"],["2039-05-21","12:10","小滿"],["2039-06-06","03:15","芒種"],["2039-06-21","19:57","夏至"],["2039-07-07","13:26","小暑"],["2039-07-23","06:48","大暑"],["2039-08-07","23:18","立秋"],["2039-08-23","13:58","處暑"],["2039-09-08","02:24","白露"],["2039-09-23","11:49","秋分"],["2039-10-08","18:17","寒露"],["2039-10-23","21:25","霜降"],["2039-11-07","21:42","立冬"],["2039-11-22","19:12","小雪"],["2039-12-07","14:45","大雪"],["2039-12-22","08:40","冬至"],["2040-01-06","02:03","小寒"],["2040-01-20","19:21","大寒"],["2040-02-04","13:39","立春"],["2040-02-19","09:23","雨水"],["2040-03-05","07:31","驚蟄"],["2040-03-20","08:11","春分"],["2040-04-04","12:05","清明"],["2040-04-19","18:59","穀雨"],["2040-05-05","05:09","立夏"],["2040-05-20","17:55","小滿"],["2040-06-05","09:08","芒種"],["2040-06-21","01:46","夏至"],["2040-07-06","19:19","小暑"],["2040-07-22","12:40","大暑"],["2040-08-07","05:10","立秋"],["2040-08-22","19:53","處暑"],["2040-09-07","08:14","白露"],["2040-09-22","17:44","秋分"],["2040-10-08","00:05","寒露"],["2040-10-23","03:19","霜降"],["2040-11-07","03:29","立冬"],["2040-11-22","01:05","小雪"],["2040-12-06","20:30","大雪"],["2040-12-21","14:32","冬至"],["2041-01-05","07:48","小寒"],["2041-01-20","01:13","大寒"],["2041-02-03","19:25","立春"],["2041-02-18","15:17","雨水"],["2041-03-05","13:17","驚蟄"],["2041-03-20","14:06","春分"],["2041-04-04","17:52","清明"],["2041-04-20","00:54","穀雨"],["2041-05-05","10:54","立夏"],["2041-05-20","23:48","小滿"],["2041-06-05","14:49","芒種"],["2041-06-21","07:35","夏至"],["2041-07-07","00:58","小暑"],["2041-07-22","18:26","大暑"],["2041-08-07","10:48","立秋"],["2041-08-23","01:36","處暑"],["2041-09-07","13:53","白露"],["2041-09-22","23:26","秋分"],["2041-10-08","05:46","寒露"],["2041-10-23","09:01","霜降"],["2041-11-07","09:13","立冬"],["2041-11-22","06:49","小雪"],["2041-12-07","02:15","大雪"],["2041-12-21","20:18","冬至"],["2042-01-05","13:35","小寒"],["2042-01-20","07:00","大寒"],["2042-02-04","01:12","立春"],["2042-02-18","21:04","雨水"],["2042-03-05","19:05","驚蟄"],["2042-03-20","19:53","春分"],["2042-04-04","23:40","清明"],["2042-04-20","06:39","穀雨"],["2042-05-05","16:42","立夏"],["2042-05-21","05:31","小滿"],["2042-06-05","20:38","芒種"],["2042-06-21","13:15","夏至"],["2042-07-07","06:47","小暑"],["2042-07-23","00:06","大暑"],["2042-08-07","16:38","立秋"],["2042-08-23","07:18","處暑"],["2042-09-07","19:45","白露"],["2042-09-23","05:11","秋分"],["2042-10-08","11:40","寒露"],["2042-10-23","14:49","霜降"],["2042-11-07","15:07","立冬"],["2042-11-22","12:37","小雪"],["2042-12-07","08:09","大雪"],["2042-12-22","02:04","冬至"],["2043-01-05","19:25","小寒"],["2043-01-20","12:41","大寒"],["2043-02-04","06:58","立春"],["2043-02-19","02:41","雨水"],["2043-03-06","00:47","驚蟄"],["2043-03-21","01:27","春分"],["2043-04-05","05:20","清明"],["2043-04-20","12:14","穀雨"],["2043-05-05","22:22","立夏"],["2043-05-21","11:09","小滿"],["2043-06-06","02:18","芒種"],["2043-06-21","18:58","夏至"],["2043-07-07","12:27","小暑"],["2043-07-23","05:53","大暑"],["2043-08-07","22:20","立秋"],["2043-08-23","13:09","處暑"],["2043-09-08","01:30","白露"],["2043-09-23","11:06","秋分"],["2043-10-08","17:27","寒露"],["2043-10-23","20:46","霜降"],["2043-11-07","20:55","立冬"],["2043-11-22","18:35","小雪"],["2043-12-07","13:57","大雪"],["2043-12-22","08:01","冬至"],["2044-01-06","01:12","小寒"],["2044-01-20","18:37","大寒"],["2044-02-04","12:44","立春"],["2044-02-19","08:35","雨水"],["2044-03-05","06:31","驚蟄"],["2044-03-20","07:20","春分"],["2044-04-04","11:03","清明"],["2044-04-19","18:06","穀雨"],["2044-05-05","04:05","立夏"],["2044-05-20","17:01","小滿"],["2044-06-05","08:04","芒種"],["2044-06-21","00:51","夏至"],["2044-07-06","18:15","小暑"],["2044-07-22","11:43","大暑"],["2044-08-07","04:08","立秋"],["2044-08-22","18:54","處暑"],["2044-09-07","07:16","白露"],["2044-09-22","16:47","秋分"],["2044-10-07","23:13","寒露"],["2044-10-23","02:26","霜降"],["2044-11-07","02:41","立冬"],["2044-11-22","00:15","小雪"],["2044-12-06","19:45","大雪"],["2044-12-21","13:43","冬至"],["2045-01-05","07:02","小寒"],["2045-01-20","00:22","大寒"],["2045-02-03","18:36","立春"],["2045-02-18","14:22","雨水"],["2045-03-05","12:25","驚蟄"],["2045-03-20","13:07","春分"],["2045-04-04","16:57","清明"],["2045-04-19","23:52","穀雨"],["2045-05-05","09:59","立夏"],["2045-05-20","22:46","小滿"],["2045-06-05","13:57","芒種"],["2045-06-21","06:33","夏至"],["2045-07-07","00:08","小暑"],["2045-07-22","17:26","大暑"],["2045-08-07","09:59","立秋"],["2045-08-23","00:39","處暑"],["2045-09-07","13:05","白露"],["2045-09-22","22:32","秋分"],["2045-10-08","05:00","寒露"],["2045-10-23","08:12","霜降"],["2045-11-07","08:29","立冬"],["2045-11-22","06:03","小雪"],["2045-12-07","01:35","大雪"],["2045-12-21","19:35","冬至"],["2046-01-05","12:56","小寒"],["2046-01-20","06:15","大寒"],["2046-02-04","00:31","立春"],["2046-02-18","20:15","雨水"],["2046-03-05","18:17","驚蟄"],["2046-03-20","18:57","春分"],["2046-04-04","22:44","清明"],["2046-04-20","05:38","穀雨"],["2046-05-05","15:40","立夏"],["2046-05-21","04:28","小滿"],["2046-06-05","19:32","芒種"],["2046-06-21","12:14","夏至"],["2046-07-07","05:40","小暑"],["2046-07-22","23:08","大暑"],["2046-08-07","15:33","立秋"],["2046-08-23","06:24","處暑"],["2046-09-07","18:43","白露"],["2046-09-23","04:21","秋分"],["2046-10-08","10:42","寒露"],["2046-10-23","14:03","霜降"],["2046-11-07","14:14","立冬"],["2046-11-22","11:56","小雪"],["2046-12-07","07:21","大雪"],["2046-12-22","01:28","冬至"],["2047-01-05","18:42","小寒"],["2047-01-20","12:09","大寒"],["2047-02-04","06:18","立春"],["2047-02-19","02:10","雨水"],["2047-03-06","00:05","驚蟄"],["2047-03-21","00:52","春分"],["2047-04-05","04:32","清明"],["2047-04-20","11:32","穀雨"],["2047-05-05","21:28","立夏"],["2047-05-21","10:19","小滿"],["2047-06-06","01:20","芒種"],["2047-06-21","18:03","夏至"],["2047-07-07","11:30","小暑"],["2047-07-23","04:55","大暑"],["2047-08-07","21:25","立秋"],["2047-08-23","12:10","處暑"],["2047-09-08","00:38","白露"],["2047-09-23","10:08","秋分"],["2047-10-08","16:37","寒露"],["2047-10-23","19:48","霜降"],["2047-11-07","20:07","立冬"],["2047-11-22","17:38","小雪"],["2047-12-07","13:11","大雪"],["2047-12-22","07:07","冬至"],["2048-01-06","00:29","小寒"],["2048-01-20","17:47","大寒"],["2048-02-04","12:04","立春"],["2048-02-19","07:48","雨水"],["2048-03-05","05:54","驚蟄"],["2048-03-20","06:33","春分"],["2048-04-04","10:25","清明"],["2048-04-19","17:17","穀雨"],["2048-05-05","03:24","立夏"],["2048-05-20","16:08","小滿"],["2048-06-05","07:18","芒種"],["2048-06-20","23:53","夏至"],["2048-07-06","17:26","小暑"],["2048-07-22","10:46","大暑"],["2048-08-07","03:18","立秋"],["2048-08-22","18:02","處暑"],["2048-09-07","06:28","白露"],["2048-09-22","16:00","秋分"],["2048-10-07","22:26","寒露"],["2048-10-23","01:42","霜降"],["2048-11-07","01:56","立冬"],["2048-11-21","23:33","小雪"],["2048-12-06","19:00","大雪"],["2048-12-21","13:02","冬至"],["2049-01-05","06:18","小寒"],["2049-01-19","23:41","大寒"],["2049-02-03","17:53","立春"],["2049-02-18","13:42","雨水"],["2049-03-05","11:42","驚蟄"],["2049-03-20","12:28","春分"],["2049-04-04","16:14","清明"],["2049-04-19","23:13","穀雨"],["2049-05-05","09:12","立夏"],["2049-05-20","22:03","小滿"],["2049-06-05","13:03","芒種"],["2049-06-21","05:47","夏至"],["2049-07-06","23:08","小暑"],["2049-07-22","16:36","大暑"],["2049-08-07","08:57","立秋"],["2049-08-22","23:47","處暑"],["2049-09-07","12:05","白露"],["2049-09-22","21:42","秋分"],["2049-10-08","04:05","寒露"],["2049-10-23","07:25","霜降"],["2049-11-07","07:38","立冬"],["2049-11-22","05:19","小雪"],["2049-12-07","00:46","大雪"],["2049-12-21","18:52","冬至"],["2050-01-05","12:07","小寒"],["2050-01-20","05:33","大寒"],["2050-02-03","23:43","立春"],["2050-02-18","19:35","雨水"],["2050-03-05","17:32","驚蟄"],["2050-03-20","18:19","春分"],["2050-04-04","22:03","清明"],["2050-04-20","05:02","穀雨"],["2050-05-05","15:02","立夏"],["2050-05-21","03:50","小滿"],["2050-06-05","18:54","芒種"],["2050-06-21","11:33","夏至"],["2050-07-07","05:01","小暑"],["2050-07-22","22:21","大暑"],["2050-08-07","14:52","立秋"],["2050-08-23","05:32","處暑"],["2050-09-07","18:00","白露"],["2050-09-23","03:28","秋分"],["2050-10-08","10:00","寒露"],["2050-10-23","13:11","霜降"],["2050-11-07","13:33","立冬"],["2050-11-22","11:06","小雪"],["2050-12-07","06:41","大雪"],["2050-12-22","00:38","冬至"],["2051-01-05","18:02","小寒"],["2051-01-20","11:18","大寒"],["2051-02-04","05:36","立春"],["2051-02-19","01:17","雨水"],["2051-03-05","23:22","驚蟄"],["2051-03-20","23:59","春分"],["2051-04-05","03:49","清明"],["2051-04-20","10:40","穀雨"],["2051-05-05","20:47","立夏"],["2051-05-21","09:31","小滿"],["2051-06-06","00:40","芒種"],["2051-06-21","17:18","夏至"],["2051-07-07","10:49","小暑"],["2051-07-23","04:13","大暑"],["2051-08-07","20:41","立秋"],["2051-08-23","11:29","處暑"],["2051-09-07","23:51","白露"],["2051-09-23","09:27","秋分"],["2051-10-08","15:50","寒露"],["2051-10-23","19:10","霜降"],["2051-11-07","19:22","立冬"],["2051-11-22","17:02","小雪"],["2051-12-07","12:28","大雪"],["2051-12-22","06:34","冬至"],["2052-01-05","23:48","小寒"],["2052-01-20","17:14","大寒"],["2052-02-04","11:23","立春"],["2052-02-19","07:13","雨水"],["2052-03-05","05:09","驚蟄"],["2052-03-20","05:56","春分"],["2052-04-04","09:37","清明"],["2052-04-19","16:38","穀雨"],["2052-05-05","02:34","立夏"],["2052-05-20","15:29","小滿"],["2052-06-05","06:29","芒種"],["2052-06-20","23:16","夏至"],["2052-07-06","16:40","小暑"],["2052-07-22","10:09","大暑"],["2052-08-07","02:33","立秋"],["2052-08-22","17:21","處暑"],["2052-09-07","05:42","白露"],["2052-09-22","15:15","秋分"],["2052-10-07","21:39","寒露"],["2052-10-23","00:55","霜降"],["2052-11-07","01:09","立冬"],["2052-11-21","22:46","小雪"],["2052-12-06","18:15","大雪"],["2052-12-21","12:17","冬至"],["2053-01-05","05:36","小寒"],["2053-01-19","22:59","大寒"],["2053-02-03","17:13","立春"],["2053-02-18","13:02","雨水"],["2053-03-05","11:03","驚蟄"],["2053-03-20","11:47","春分"],["2053-04-04","15:34","清明"],["2053-04-19","22:30","穀雨"],["2053-05-05","08:33","立夏"],["2053-05-20","21:19","小滿"],["2053-06-05","12:27","芒種"],["2053-06-21","05:04","夏至"],["2053-07-06","22:37","小暑"],["2053-07-22","15:56","大暑"],["2053-08-07","08:30","立秋"],["2053-08-22","23:10","處暑"],["2053-09-07","11:38","白露"],["2053-09-22","21:06","秋分"],["2053-10-08","03:36","寒露"],["2053-10-23","06:47","霜降"],["2053-11-07","07:06","立冬"],["2053-11-22","04:38","小雪"],["2053-12-07","00:12","大雪"],["2053-12-21","18:10","冬至"],["2054-01-05","11:32","小寒"],["2054-01-20","04:51","大寒"],["2054-02-03","23:08","立春"],["2054-02-18","18:51","雨水"],["2054-03-05","16:55","驚蟄"],["2054-03-20","17:34","春分"],["2054-04-04","21:23","清明"],["2054-04-20","04:15","穀雨"],["2054-05-05","14:18","立夏"],["2054-05-21","03:03","小滿"],["2054-06-05","18:07","芒種"],["2054-06-21","10:47","夏至"],["2054-07-07","04:13","小暑"],["2054-07-22","21:40","大暑"],["2054-08-07","14:07","立秋"],["2054-08-23","04:58","處暑"],["2054-09-07","17:19","白露"],["2054-09-23","02:59","秋分"],["2054-10-08","09:22","寒露"],["2054-10-23","12:45","霜降"],["2054-11-07","12:56","立冬"],["2054-11-22","10:39","小雪"],["2054-12-07","06:03","大雪"],["2054-12-22","00:10","冬至"],["2055-01-05","17:22","小寒"],["2055-01-20","10:49","大寒"],["2055-02-04","04:56","立春"],["2055-02-19","00:47","雨水"],["2055-03-05","22:41","驚蟄"],["2055-03-20","23:28","春分"],["2055-04-05","03:08","清明"],["2055-04-20","10:08","穀雨"],["2055-05-05","20:04","立夏"],["2055-05-21","08:56","小滿"],["2055-06-05","23:56","芒種"],["2055-06-21","16:40","夏至"],["2055-07-07","10:05","小暑"],["2055-07-23","03:32","大暑"],["2055-08-07","20:01","立秋"],["2055-08-23","10:48","處暑"],["2055-09-07","23:15","白露"],["2055-09-23","08:48","秋分"],["2055-10-08","15:19","寒露"],["2055-10-23","18:33","霜降"],["2055-11-07","18:52","立冬"],["2055-11-22","16:26","小雪"],["2055-12-07","11:58","大雪"],["2055-12-22","05:55","冬至"],["2056-01-05","23:15","小寒"],["2056-01-20","16:33","大寒"],["2056-02-04","10:47","立春"],["2056-02-19","06:30","雨水"],["2056-03-05","04:32","驚蟄"],["2056-03-20","05:11","春分"],["2056-04-04","09:00","清明"],["2056-04-19","15:52","穀雨"],["2056-05-05","01:58","立夏"],["2056-05-20","14:42","小滿"],["2056-06-05","05:52","芒種"],["2056-06-20","22:28","夏至"],["2056-07-06","16:02","小暑"],["2056-07-22","09:22","大暑"],["2056-08-07","01:56","立秋"],["2056-08-22","16:39","處暑"],["2056-09-07","05:07","白露"],["2056-09-22","14:39","秋分"],["2056-10-07","21:09","寒露"],["2056-10-23","00:25","霜降"],["2056-11-07","00:43","立冬"],["2056-11-21","22:20","小雪"],["2056-12-06","17:51","大雪"],["2056-12-21","11:51","冬至"],["2057-01-05","05:10","小寒"],["2057-01-19","22:30","大寒"],["2057-02-03","16:42","立春"],["2057-02-18","12:27","雨水"],["2057-03-05","10:27","驚蟄"],["2057-03-20","11:08","春分"],["2057-04-04","14:52","清明"],["2057-04-19","21:47","穀雨"],["2057-05-05","07:46","立夏"],["2057-05-20","20:35","小滿"],["2057-06-05","11:36","芒種"],["2057-06-21","04:19","夏至"],["2057-07-06","21:42","小暑"],["2057-07-22","15:10","大暑"],["2057-08-07","07:34","立秋"],["2057-08-22","22:25","處暑"],["2057-09-07","10:44","白露"],["2057-09-22","20:23","秋分"],["2057-10-08","02:46","寒露"],["2057-10-23","06:09","霜降"],["2057-11-07","06:23","立冬"],["2057-11-22","04:06","小雪"],["2057-12-06","23:34","大雪"],["2057-12-21","17:43","冬至"],["2058-01-05","10:58","小寒"],["2058-01-20","04:26","大寒"],["2058-02-03","22:34","立春"],["2058-02-18","18:25","雨水"],["2058-03-05","16:20","驚蟄"],["2058-03-20","17:05","春分"],["2058-04-04","20:44","清明"],["2058-04-20","03:41","穀雨"],["2058-05-05","13:36","立夏"],["2058-05-21","02:24","小滿"],["2058-06-05","17:25","芒種"],["2058-06-21","10:04","夏至"],["2058-07-07","03:31","小暑"],["2058-07-22","20:54","大暑"],["2058-08-07","13:25","立秋"],["2058-08-23","04:09","處暑"],["2058-09-07","16:38","白露"],["2058-09-23","02:08","秋分"],["2058-10-08","08:41","寒露"],["2058-10-23","11:54","霜降"],["2058-11-07","12:17","立冬"],["2058-11-22","09:51","小雪"],["2058-12-07","05:27","大雪"],["2058-12-21","23:25","冬至"],["2059-01-05","16:49","小寒"],["2059-01-20","10:06","大寒"],["2059-02-04","04:24","立春"],["2059-02-19","00:05","雨水"],["2059-03-05","22:09","驚蟄"],["2059-03-20","22:44","春分"],["2059-04-05","02:32","清明"],["2059-04-20","09:20","穀雨"],["2059-05-05","19:24","立夏"],["2059-05-21","08:04","小滿"],["2059-06-05","23:12","芒種"],["2059-06-21","15:47","夏至"],["2059-07-07","09:19","小暑"],["2059-07-23","02:41","大暑"],["2059-08-07","19:13","立秋"],["2059-08-23","10:00","處暑"],["2059-09-07","22:26","白露"],["2059-09-23","08:03","秋分"],["2059-10-08","14:30","寒露"],["2059-10-23","17:51","霜降"],["2059-11-07","18:05","立冬"],["2059-11-22","15:46","小雪"],["2059-12-07","11:13","大雪"],["2059-12-22","05:18","冬至"],["2060-01-05","22:34","小寒"],["2060-01-20","15:58","大寒"],["2060-02-04","10:08","立春"],["2060-02-19","05:57","雨水"],["2060-03-05","03:54","驚蟄"],["2060-03-20","04:38","春分"],["2060-04-04","08:20","清明"],["2060-04-19","15:17","穀雨"],["2060-05-05","01:13","立夏"],["2060-05-20","14:03","小滿"],["2060-06-05","05:01","芒種"],["2060-06-20","21:45","夏至"],["2060-07-06","15:07","小暑"],["2060-07-22","08:36","大暑"],["2060-08-07","00:59","立秋"],["2060-08-22","15:49","處暑"],["2060-09-07","04:10","白露"],["2060-09-22","13:48","秋分"],["2060-10-07","20:13","寒露"],["2060-10-22","23:33","霜降"],["2060-11-06","23:49","立冬"],["2060-11-21","21:28","小雪"],["2060-12-06","16:57","大雪"],["2060-12-21","11:01","冬至"],["2061-01-05","04:18","小寒"],["2061-01-19","21:42","大寒"],["2061-02-03","15:54","立春"],["2061-02-18","11:43","雨水"],["2061-03-05","09:42","驚蟄"],["2061-03-20","10:26","春分"],["2061-04-04","14:10","清明"],["2061-04-19","21:06","穀雨"],["2061-05-05","07:06","立夏"],["2061-05-20","19:52","小滿"],["2061-06-05","10:56","芒種"],["2061-06-21","03:32","夏至"],["2061-07-06","21:02","小暑"],["2061-07-22","14:20","大暑"],["2061-08-07","06:53","立秋"],["2061-08-22","21:33","處暑"],["2061-09-07","10:02","白露"],["2061-09-22","19:31","秋分"],["2061-10-08","02:04","寒露"],["2061-10-23","05:17","霜降"],["2061-11-07","05:40","立冬"],["2061-11-22","03:14","小雪"],["2061-12-06","22:50","大雪"],["2061-12-21","16:49","冬至"],["2062-01-05","10:13","小寒"],["2062-01-20","03:30","大寒"],["2062-02-03","21:47","立春"],["2062-02-18","17:28","雨水"],["2062-03-05","15:31","驚蟄"],["2062-03-20","16:07","春分"],["2062-04-04","19:55","清明"],["2062-04-20","02:45","穀雨"],["2062-05-05","12:47","立夏"],["2062-05-21","01:30","小滿"],["2062-06-05","16:35","芒種"],["2062-06-21","09:11","夏至"],["2062-07-07","02:38","小暑"],["2062-07-22","20:02","大暑"],["2062-08-07","12:29","立秋"],["2062-08-23","03:18","處暑"],["2062-09-07","15:40","白露"],["2062-09-23","01:20","秋分"],["2062-10-08","07:44","寒露"],["2062-10-23","11:08","霜降"],["2062-11-07","11:22","立冬"],["2062-11-22","09:07","小雪"],["2062-12-07","04:34","大雪"],["2062-12-21","22:43","冬至"],["2063-01-05","15:57","小寒"],["2063-01-20","09:24","大寒"],["2063-02-04","03:31","立春"],["2063-02-18","23:21","雨水"],["2063-03-05","21:14","驚蟄"],["2063-03-20","21:59","春分"],["2063-04-05","01:37","清明"],["2063-04-20","08:35","穀雨"],["2063-05-05","18:28","立夏"],["2063-05-21","07:20","小滿"],["2063-06-05","22:17","芒種"],["2063-06-21","15:02","夏至"],["2063-07-07","08:25","小暑"],["2063-07-23","01:53","大暑"],["2063-08-07","18:20","立秋"],["2063-08-23","09:09","處暑"],["2063-09-07","21:33","白露"],["2063-09-23","07:08","秋分"],["2063-10-08","13:37","寒露"],["2063-10-23","16:53","霜降"],["2063-11-07","17:12","立冬"],["2063-11-22","14:48","小雪"],["2063-12-07","10:21","大雪"],["2063-12-22","04:21","冬至"],["2064-01-05","21:41","小寒"],["2064-01-20","15:01","大寒"],["2064-02-04","09:15","立春"],["2064-02-19","04:59","雨水"],["2064-03-05","02:59","驚蟄"],["2064-03-20","03:39","春分"],["2064-04-04","07:24","清明"],["2064-04-19","14:16","穀雨"],["2064-05-05","00:18","立夏"],["2064-05-20","13:02","小滿"],["2064-06-05","04:10","芒種"],["2064-06-20","20:46","夏至"],["2064-07-06","14:20","小暑"],["2064-07-22","07:39","大暑"],["2064-08-07","00:14","立秋"],["2064-08-22","14:57","處暑"],["2064-09-07","03:26","白露"],["2064-09-22","12:57","秋分"],["2064-10-07","19:28","寒露"],["2064-10-22","22:42","霜降"],["2064-11-06","23:02","立冬"],["2064-11-21","20:37","小雪"],["2064-12-06","16:09","大雪"],["2064-12-21","10:09","冬至"],["2065-01-05","03:29","小寒"],["2065-01-19","20:49","大寒"],["2065-02-03","15:04","立春"],["2065-02-18","10:48","雨水"],["2065-03-05","08:49","驚蟄"],["2065-03-20","09:28","春分"],["2065-04-04","13:14","清明"],["2065-04-19","20:06","穀雨"],["2065-05-05","06:05","立夏"],["2065-05-20","18:51","小滿"],["2065-06-05","09:52","芒種"],["2065-06-21","02:32","夏至"],["2065-07-06","19:57","小暑"],["2065-07-22","13:24","大暑"],["2065-08-07","05:49","立秋"],["2065-08-22","20:41","處暑"],["2065-09-07","09:02","白露"],["2065-09-22","18:43","秋分"],["2065-10-08","01:06","寒露"],["2065-10-23","04:30","霜降"],["2065-11-07","04:43","立冬"],["2065-11-22","02:27","小雪"],["2065-12-06","21:53","大雪"],["2065-12-21","16:01","冬至"],["2066-01-05","09:15","小寒"],["2066-01-20","02:42","大寒"],["2066-02-03","20:49","立春"],["2066-02-18","16:41","雨水"],["2066-03-05","14:34","驚蟄"],["2066-03-20","15:20","春分"],["2066-04-04","18:58","清明"],["2066-04-20","01:55","穀雨"],["2066-05-05","11:49","立夏"],["2066-05-21","00:37","小滿"],["2066-06-05","15:36","芒種"],["2066-06-21","08:16","夏至"],["2066-07-07","01:42","小暑"],["2066-07-22","19:06","大暑"],["2066-08-07","11:37","立秋"],["2066-08-23","02:23","處暑"],["2066-09-07","14:53","白露"],["2066-09-23","00:27","秋分"],["2066-10-08","07:01","寒露"],["2066-10-23","10:16","霜降"],["2066-11-07","10:39","立冬"],["2066-11-22","08:14","小雪"],["2066-12-07","03:48","大雪"],["2066-12-21","21:46","冬至"],["2067-01-05","15:07","小寒"],["2067-01-20","08:23","大寒"],["2067-02-04","02:37","立春"],["2067-02-18","22:17","雨水"],["2067-03-05","20:19","驚蟄"],["2067-03-20","20:54","春分"],["2067-04-05","00:41","清明"],["2067-04-20","07:29","穀雨"],["2067-05-05","17:32","立夏"],["2067-05-21","06:13","小滿"],["2067-06-05","21:21","芒種"],["2067-06-21","13:56","夏至"],["2067-07-07","07:29","小暑"],["2067-07-23","00:51","大暑"],["2067-08-07","17:25","立秋"],["2067-08-23","08:12","處暑"],["2067-09-07","20:42","白露"],["2067-09-23","06:20","秋分"],["2067-10-08","12:51","寒露"],["2067-10-23","16:12","霜降"],["2067-11-07","16:30","立冬"],["2067-11-22","14:11","小雪"],["2067-12-07","09:41","大雪"],["2067-12-22","03:43","冬至"],["2068-01-05","20:59","小寒"],["2068-01-20","14:20","大寒"],["2068-02-04","08:29","立春"],["2068-02-19","04:13","雨水"],["2068-03-05","02:09","驚蟄"],["2068-03-20","02:49","春分"],["2068-04-04","06:30","清明"],["2068-04-19","13:24","穀雨"],["2068-05-04","23:21","立夏"],["2068-05-20","12:10","小滿"],["2068-06-05","03:10","芒種"],["2068-06-20","19:54","夏至"],["2068-07-06","13:17","小暑"],["2068-07-22","06:47","大暑"],["2068-08-06","23:11","立秋"],["2068-08-22","14:04","處暑"],["2068-09-07","02:26","白露"],["2068-09-22","12:07","秋分"],["2068-10-07","18:33","寒露"],["2068-10-22","21:57","霜降"],["2068-11-06","22:13","立冬"],["2068-11-21","19:57","小雪"],["2068-12-06","15:26","大雪"],["2068-12-21","09:33","冬至"],["2069-01-05","02:48","小寒"],["2069-01-19","20:13","大寒"],["2069-02-03","14:21","立春"],["2069-02-18","10:09","雨水"],["2069-03-05","08:03","驚蟄"],["2069-03-20","08:45","春分"],["2069-04-04","12:24","清明"],["2069-04-19","19:19","穀雨"],["2069-05-05","05:15","立夏"],["2069-05-20","18:01","小滿"],["2069-06-05","09:03","芒種"],["2069-06-21","01:41","夏至"],["2069-07-06","19:11","小暑"],["2069-07-22","12:32","大暑"],["2069-08-07","05:06","立秋"],["2069-08-22","19:49","處暑"],["2069-09-07","08:21","白露"],["2069-09-22","17:52","秋分"],["2069-10-08","00:27","寒露"],["2069-10-23","03:42","霜降"],["2069-11-07","04:08","立冬"],["2069-11-22","01:44","小雪"],["2069-12-06","21:22","大雪"],["2069-12-21","15:22","冬至"],["2070-01-05","08:48","小寒"],["2070-01-20","02:05","大寒"],["2070-02-03","20:22","立春"],["2070-02-18","16:01","雨水"],["2070-03-05","14:02","驚蟄"],["2070-03-20","14:35","春分"],["2070-04-04","18:20","清明"],["2070-04-20","01:05","穀雨"],["2070-05-05","11:05","立夏"],["2070-05-20","23:43","小滿"],["2070-06-05","14:48","芒種"],["2070-06-21","07:23","夏至"],["2070-07-07","00:52","小暑"],["2070-07-22","18:16","大暑"],["2070-08-07","10:47","立秋"],["2070-08-23","01:37","處暑"],["2070-09-07","14:04","白露"],["2070-09-22","23:45","秋分"],["2070-10-08","06:13","寒露"],["2070-10-23","09:38","霜降"],["2070-11-07","09:56","立冬"],["2070-11-22","07:41","小雪"],["2070-12-07","03:11","大雪"],["2070-12-21","21:19","冬至"],["2071-01-05","14:36","小寒"],["2071-01-20","08:03","大寒"],["2071-02-04","02:11","立春"],["2071-02-18","22:00","雨水"],["2071-03-05","19:53","驚蟄"],["2071-03-20","20:35","春分"],["2071-04-05","00:11","清明"],["2071-04-20","07:05","穀雨"],["2071-05-05","16:55","立夏"],["2071-05-21","05:43","小滿"],["2071-06-05","20:38","芒種"],["2071-06-21","13:21","夏至"],["2071-07-07","06:43","小暑"],["2071-07-23","00:12","大暑"],["2071-08-07","16:39","立秋"],["2071-08-23","07:32","處暑"],["2071-09-07","19:58","白露"],["2071-09-23","05:38","秋分"],["2071-10-08","12:08","寒露"],["2071-10-23","15:29","霜降"],["2071-11-07","15:49","立冬"],["2071-11-22","13:29","小雪"],["2071-12-07","09:01","大雪"],["2071-12-22","03:04","冬至"],["2072-01-05","20:23","小寒"],["2072-01-20","13:45","大寒"],["2072-02-04","07:57","立春"],["2072-02-19","03:43","雨水"],["2072-03-05","01:41","驚蟄"],["2072-03-20","02:21","春分"],["2072-04-04","06:04","清明"],["2072-04-19","12:55","穀雨"],["2072-05-04","22:54","立夏"],["2072-05-20","11:36","小滿"],["2072-06-05","02:40","芒種"],["2072-06-20","19:14","夏至"],["2072-07-06","12:45","小暑"],["2072-07-22","06:04","大暑"],["2072-08-06","22:39","立秋"],["2072-08-22","13:23","處暑"],["2072-09-07","01:55","白露"],["2072-09-22","11:28","秋分"],["2072-10-07","18:03","寒露"],["2072-10-22","21:20","霜降"],["2072-11-06","21:44","立冬"],["2072-11-21","19:21","小雪"],["2072-12-06","14:57","大雪"],["2072-12-21","08:56","冬至"],["2073-01-05","02:19","小寒"],["2073-01-19","19:37","大寒"],["2073-02-03","13:53","立春"],["2073-02-18","09:35","雨水"],["2073-03-05","07:37","驚蟄"],["2073-03-20","08:14","春分"],["2073-04-04","11:59","清明"],["2073-04-19","18:48","穀雨"],["2073-05-05","04:48","立夏"],["2073-05-20","17:30","小滿"],["2073-06-05","08:31","芒種"],["2073-06-21","01:07","夏至"],["2073-07-06","18:31","小暑"],["2073-07-22","11:55","大暑"],["2073-08-07","04:20","立秋"],["2073-08-22","19:11","處暑"],["2073-09-07","07:33","白露"],["2073-09-22","17:15","秋分"],["2073-10-07","23:41","寒露"],["2073-10-23","03:08","霜降"],["2073-11-07","03:24","立冬"],["2073-11-22","01:12","小雪"],["2073-12-06","20:41","大雪"],["2073-12-21","14:51","冬至"],["2074-01-05","08:06","小寒"],["2074-01-20","01:34","大寒"],["2074-02-03","19:41","立春"],["2074-02-18","15:32","雨水"],["2074-03-05","13:25","驚蟄"],["2074-03-20","14:09","春分"],["2074-04-04","17:45","清明"],["2074-04-20","00:42","穀雨"],["2074-05-05","10:33","立夏"],["2074-05-20","23:22","小滿"],["2074-06-05","14:18","芒種"],["2074-06-21","06:59","夏至"],["2074-07-07","00:21","小暑"],["2074-07-22","17:46","大暑"],["2074-08-07","10:13","立秋"],["2074-08-23","01:01","處暑"],["2074-09-07","13:28","白露"],["2074-09-22","23:04","秋分"],["2074-10-08","05:37","寒露"],["2074-10-23","08:56","霜降"],["2074-11-07","09:20","立冬"],["2074-11-22","06:58","小雪"],["2074-12-07","02:35","大雪"],["2074-12-21","20:35","冬至"],["2075-01-05","13:58","小寒"],["2075-01-20","07:17","大寒"],["2075-02-04","01:31","立春"],["2075-02-18","21:12","雨水"],["2075-03-05","19:12","驚蟄"],["2075-03-20","19:47","春分"],["2075-04-04","23:31","清明"],["2075-04-20","06:19","穀雨"],["2075-05-05","16:20","立夏"],["2075-05-21","05:00","小滿"],["2075-06-05","20:07","芒種"],["2075-06-21","12:41","夏至"],["2075-07-07","06:14","小暑"],["2075-07-22","23:34","大暑"],["2075-08-07","16:09","立秋"],["2075-08-23","06:53","處暑"],["2075-09-07","19:24","白露"],["2075-09-23","04:59","秋分"],["2075-10-08","11:32","寒露"],["2075-10-23","14:51","霜降"],["2075-11-07","15:12","立冬"],["2075-11-22","12:51","小雪"],["2075-12-07","08:25","大雪"],["2075-12-22","02:27","冬至"],["2076-01-05","19:47","小寒"],["2076-01-20","13:08","大寒"],["2076-02-04","07:20","立春"],["2076-02-19","03:04","雨水"],["2076-03-05","01:01","驚蟄"],["2076-03-20","01:39","春分"],["2076-04-04","05:21","清明"],["2076-04-19","12:12","穀雨"],["2076-05-04","22:09","立夏"],["2076-05-20","10:55","小滿"],["2076-06-05","01:55","芒種"],["2076-06-20","18:37","夏至"],["2076-07-06","12:01","小暑"],["2076-07-22","05:30","大暑"],["2076-08-06","21:55","立秋"],["2076-08-22","12:48","處暑"],["2076-09-07","01:09","白露"],["2076-09-22","10:51","秋分"],["2076-10-07","17:15","寒露"],["2076-10-22","20:39","霜降"],["2076-11-06","20:54","立冬"],["2076-11-21","18:38","小雪"],["2076-12-06","14:06","大雪"],["2076-12-21","08:14","冬至"],["2077-01-05","01:29","小寒"],["2077-01-19","18:56","大寒"],["2077-02-03","13:03","立春"],["2077-02-18","08:54","雨水"],["2077-03-05","06:47","驚蟄"],["2077-03-20","07:31","春分"],["2077-04-04","11:09","清明"],["2077-04-19","18:05","穀雨"],["2077-05-05","03:58","立夏"],["2077-05-20","16:45","小滿"],["2077-06-05","07:45","芒種"],["2077-06-21","00:24","夏至"],["2077-07-06","17:51","小暑"],["2077-07-22","11:14","大暑"],["2077-08-07","03:47","立秋"],["2077-08-22","18:32","處暑"],["2077-09-07","07:03","白露"],["2077-09-22","16:36","秋分"],["2077-10-07","23:11","寒露"],["2077-10-23","02:26","霜降"],["2077-11-07","02:51","立冬"],["2077-11-22","00:26","小雪"],["2077-12-06","20:03","大雪"],["2077-12-21","14:01","冬至"],["2078-01-05","07:25","小寒"],["2078-01-20","00:42","大寒"],["2078-02-03","18:58","立春"],["2078-02-18","14:37","雨水"],["2078-03-05","12:38","驚蟄"],["2078-03-20","13:11","春分"],["2078-04-04","16:56","清明"],["2078-04-19","23:41","穀雨"],["2078-05-05","09:42","立夏"],["2078-05-20","22:20","小滿"],["2078-06-05","13:25","芒種"],["2078-06-21","05:58","夏至"],["2078-07-06","23:29","小暑"],["2078-07-22","16:51","大暑"],["2078-08-07","09:24","立秋"],["2078-08-23","00:14","處暑"],["2078-09-07","12:44","白露"],["2078-09-22","22:25","秋分"],["2078-10-08","04:56","寒露"],["2078-10-23","08:21","霜降"],["2078-11-07","08:40","立冬"],["2078-11-22","06:23","小雪"],["2078-12-07","01:53","大雪"],["2078-12-21","19:58","冬至"],["2079-01-05","13:14","小寒"],["2079-01-20","06:36","大寒"],["2079-02-04","00:44","立春"],["2079-02-18","20:29","雨水"],["2079-03-05","18:21","驚蟄"],["2079-03-20","19:01","春分"],["2079-04-04","22:38","清明"],["2079-04-20","05:31","穀雨"],["2079-05-05","15:23","立夏"],["2079-05-21","04:10","小滿"],["2079-06-05","19:06","芒種"],["2079-06-21","11:50","夏至"],["2079-07-07","05:12","小暑"],["2079-07-22","22:43","大暑"],["2079-08-07","15:10","立秋"],["2079-08-23","06:05","處暑"],["2079-09-07","18:31","白露"],["2079-09-23","04:14","秋分"],["2079-10-08","10:44","寒露"],["2079-10-23","14:08","霜降"],["2079-11-07","14:27","立冬"],["2079-11-22","12:10","小雪"],["2079-12-07","07:40","大雪"],["2079-12-22","01:44","冬至"],["2080-01-05","19:00","小寒"],["2080-01-20","12:21","大寒"],["2080-02-04","06:28","立春"],["2080-02-19","02:13","雨水"],["2080-03-05","00:06","驚蟄"],["2080-03-20","00:45","春分"],["2080-04-04","04:23","清明"],["2080-04-19","11:15","穀雨"],["2080-05-04","21:11","立夏"],["2080-05-20","09:55","小滿"],["2080-06-05","00:58","芒種"],["2080-06-20","17:35","夏至"],["2080-07-06","11:06","小暑"],["2080-07-22","04:27","大暑"],["2080-08-06","21:04","立秋"],["2080-08-22","11:48","處暑"],["2080-09-07","00:23","白露"],["2080-09-22","09:57","秋分"],["2080-10-07","16:35","寒露"],["2080-10-22","19:52","霜降"],["2080-11-06","20:19","立冬"],["2080-11-21","17:56","小雪"],["2080-12-06","13:34","大雪"],["2080-12-21","07:33","冬至"],["2081-01-05","00:56","小寒"],["2081-01-19","18:12","大寒"],["2081-02-03","12:26","立春"],["2081-02-18","08:04","雨水"],["2081-03-05","06:03","驚蟄"],["2081-03-20","06:35","春分"],["2081-04-04","10:18","清明"],["2081-04-19","17:02","穀雨"],["2081-05-05","03:00","立夏"],["2081-05-20","15:39","小滿"],["2081-06-05","06:42","芒種"],["2081-06-20","23:17","夏至"],["2081-07-06","16:44","小暑"],["2081-07-22","10:09","大暑"],["2081-08-07","02:37","立秋"],["2081-08-22","17:30","處暑"],["2081-09-07","05:55","白露"],["2081-09-22","15:38","秋分"],["2081-10-07","22:07","寒露"],["2081-10-23","01:35","霜降"],["2081-11-07","01:53","立冬"],["2081-11-21","23:42","小雪"],["2081-12-06","19:12","大雪"],["2081-12-21","13:23","冬至"],["2082-01-05","06:39","小寒"],["2082-01-20","00:06","大寒"],["2082-02-03","18:13","立春"],["2082-02-18","14:01","雨水"],["2082-03-05","11:51","驚蟄"],["2082-03-20","12:31","春分"],["2082-04-04","16:04","清明"],["2082-04-19","22:56","穀雨"],["2082-05-05","08:43","立夏"],["2082-05-20","21:29","小滿"],["2082-06-05","12:23","芒種"],["2082-06-21","05:04","夏至"],["2082-07-06","22:26","小暑"],["2082-07-22","15:54","大暑"],["2082-08-07","08:22","立秋"],["2082-08-22","23:14","處暑"],["2082-09-07","11:43","白露"],["2082-09-22","21:23","秋分"],["2082-10-08","03:58","寒露"],["2082-10-23","07:21","霜降"],["2082-11-07","07:45","立冬"],["2082-11-22","05:26","小雪"],["2082-12-07","01:02","大雪"],["2082-12-21","19:05","冬至"],["2083-01-05","12:27","小寒"],["2083-01-20","05:47","大寒"],["2083-02-03","23:59","立春"],["2083-02-18","19:41","雨水"],["2083-03-05","17:37","驚蟄"],["2083-03-20","18:11","春分"],["2083-04-04","21:51","清明"],["2083-04-20","04:36","穀雨"],["2083-05-05","14:32","立夏"],["2083-05-21","03:09","小滿"],["2083-06-05","18:12","芒種"],["2083-06-21","10:44","夏至"],["2083-07-07","04:16","小暑"],["2083-07-22","21:36","大暑"],["2083-08-07","14:13","立秋"],["2083-08-23","05:00","處暑"],["2083-09-07","17:35","白露"],["2083-09-23","03:12","秋分"],["2083-10-08","09:50","寒露"],["2083-10-23","13:11","霜降"],["2083-11-07","13:36","立冬"],["2083-11-22","11:16","小雪"],["2083-12-07","06:52","大雪"],["2083-12-22","00:54","冬至"],["2084-01-05","18:16","小寒"],["2084-01-20","11:34","大寒"],["2084-02-04","05:47","立春"],["2084-02-19","01:28","雨水"],["2084-03-04","23:26","驚蟄"],["2084-03-20","00:00","春分"],["2084-04-04","03:41","清明"],["2084-04-19","10:28","穀雨"],["2084-05-04","20:23","立夏"],["2084-05-20","09:05","小滿"],["2084-06-05","00:03","芒種"],["2084-06-20","16:41","夏至"],["2084-07-06","10:04","小暑"],["2084-07-22","03:31","大暑"],["2084-08-06","19:57","立秋"],["2084-08-22","10:51","處暑"],["2084-09-06","23:15","白露"],["2084-09-22","09:00","秋分"],["2084-10-07","15:28","寒露"],["2084-10-22","18:56","霜降"],["2084-11-06","19:14","立冬"],["2084-11-21","17:02","小雪"],["2084-12-06","12:32","大雪"],["2084-12-21","06:42","冬至"],["2085-01-04","23:57","小寒"],["2085-01-19","17:24","大寒"],["2085-02-03","11:30","立春"],["2085-02-18","07:20","雨水"],["2085-03-05","05:11","驚蟄"],["2085-03-20","05:54","春分"],["2085-04-04","09:29","清明"],["2085-04-19","16:23","穀雨"],["2085-05-05","02:14","立夏"],["2085-05-20","15:00","小滿"],["2085-06-05","05:55","芒種"],["2085-06-20","22:33","夏至"],["2085-07-06","15:57","小暑"],["2085-07-22","09:20","大暑"],["2085-08-07","01:50","立秋"],["2085-08-22","16:37","處暑"],["2085-09-07","05:08","白露"],["2085-09-22","14:44","秋分"],["2085-10-07","21:21","寒露"],["2085-10-23","00:41","霜降"],["2085-11-07","01:08","立冬"],["2085-11-21","22:48","小雪"],["2085-12-06","18:28","大雪"],["2085-12-21","12:29","冬至"],["2086-01-05","05:54","小寒"],["2086-01-19","23:12","大寒"],["2086-02-03","17:27","立春"],["2086-02-18","13:06","雨水"],["2086-03-05","11:04","驚蟄"],["2086-03-20","11:36","春分"],["2086-04-04","15:18","清明"],["2086-04-19","22:01","穀雨"],["2086-05-05","08:00","立夏"],["2086-05-20","20:35","小滿"],["2086-06-05","11:39","芒種"],["2086-06-21","04:10","夏至"],["2086-07-06","21:41","小暑"],["2086-07-22","15:00","大暑"],["2086-08-07","07:34","立秋"],["2086-08-22","22:22","處暑"],["2086-09-07","10:53","白露"],["2086-09-22","20:33","秋分"],["2086-10-08","03:08","寒露"],["2086-10-23","06:33","霜降"],["2086-11-07","06:56","立冬"],["2086-11-22","04:42","小雪"],["2086-12-07","00:17","大雪"],["2086-12-21","18:23","冬至"],["2087-01-05","11:43","小寒"],["2087-01-20","05:06","大寒"],["2087-02-03","23:16","立春"],["2087-02-18","18:59","雨水"],["2087-03-05","16:53","驚蟄"],["2087-03-20","17:29","春分"],["2087-04-04","21:05","清明"],["2087-04-20","03:54","穀雨"],["2087-05-05","13:45","立夏"],["2087-05-21","02:30","小滿"],["2087-06-05","17:25","芒種"],["2087-06-21","10:07","夏至"],["2087-07-07","03:29","小暑"],["2087-07-22","20:59","大暑"],["2087-08-07","13:25","立秋"],["2087-08-23","04:20","處暑"],["2087-09-07","16:45","白露"],["2087-09-23","02:29","秋分"],["2087-10-08","08:58","寒露"],["2087-10-23","12:25","霜降"],["2087-11-07","12:44","立冬"],["2087-11-22","10:30","小雪"],["2087-12-07","06:01","大雪"],["2087-12-22","00:09","冬至"],["2088-01-05","17:26","小寒"],["2088-01-20","10:51","大寒"],["2088-02-04","04:59","立春"],["2088-02-19","00:46","雨水"],["2088-03-04","22:38","驚蟄"],["2088-03-19","23:18","春分"],["2088-04-04","02:53","清明"],["2088-04-19","09:45","穀雨"],["2088-05-04","19:37","立夏"],["2088-05-20","08:21","小滿"],["2088-06-04","23:21","芒種"],["2088-06-20","15:57","夏至"],["2088-07-06","09:27","小暑"],["2088-07-22","02:49","大暑"],["2088-08-06","19:24","立秋"],["2088-08-22","10:10","處暑"],["2088-09-06","22:45","白露"],["2088-09-22","08:19","秋分"],["2088-10-07","14:57","寒露"],["2088-10-22","18:14","霜降"],["2088-11-06","18:41","立冬"],["2088-11-21","16:18","小雪"],["2088-12-06","11:57","大雪"],["2088-12-21","05:57","冬至"],["2089-01-04","23:22","小寒"],["2089-01-19","16:39","大寒"],["2089-02-03","10:55","立春"],["2089-02-18","06:35","雨水"],["2089-03-05","04:35","驚蟄"],["2089-03-20","05:07","春分"],["2089-04-04","08:51","清明"],["2089-04-19","15:34","穀雨"],["2089-05-05","01:33","立夏"],["2089-05-20","14:09","小滿"],["2089-06-05","05:11","芒種"],["2089-06-20","21:44","夏至"],["2089-07-06","15:12","小暑"],["2089-07-22","08:34","大暑"],["2089-08-07","01:05","立秋"],["2089-08-22","15:57","處暑"],["2089-09-07","04:25","白露"],["2089-09-22","14:08","秋分"],["2089-10-07","20:39","寒露"],["2089-10-23","00:06","霜降"],["2089-11-07","00:26","立冬"],["2089-11-21","22:13","小雪"],["2089-12-06","17:44","大雪"],["2089-12-21","11:53","冬至"],["2090-01-05","05:09","小寒"],["2090-01-19","22:35","大寒"],["2090-02-03","16:43","立春"],["2090-02-18","12:31","雨水"],["2090-03-05","10:22","驚蟄"],["2090-03-20","11:03","春分"],["2090-04-04","14:37","清明"],["2090-04-19","21:29","穀雨"],["2090-05-05","07:17","立夏"],["2090-05-20","20:03","小滿"],["2090-06-05","10:56","芒種"],["2090-06-21","03:37","夏至"],["2090-07-06","20:57","小暑"],["2090-07-22","14:26","大暑"],["2090-08-07","06:54","立秋"],["2090-08-22","21:48","處暑"],["2090-09-07","10:17","白露"],["2090-09-22","20:00","秋分"],["2090-10-08","02:34","寒露"],["2090-10-23","06:00","霜降"],["2090-11-07","06:23","立冬"],["2090-11-22","04:07","小雪"],["2090-12-06","23:41","大雪"],["2090-12-21","17:44","冬至"],["2091-01-05","11:03","小寒"],["2091-01-20","04:23","大寒"],["2091-02-03","22:32","立春"],["2091-02-18","18:14","雨水"],["2091-03-05","16:07","驚蟄"],["2091-03-20","16:43","春分"],["2091-04-04","20:21","清明"],["2091-04-20","03:08","穀雨"],["2091-05-05","13:04","立夏"],["2091-05-21","01:44","小滿"],["2091-06-05","16:46","芒種"],["2091-06-21","09:20","夏至"],["2091-07-07","02:52","小暑"],["2091-07-22","20:12","大暑"],["2091-08-07","12:50","立秋"],["2091-08-23","03:37","處暑"],["2091-09-07","16:14","白露"],["2091-09-23","01:52","秋分"],["2091-10-08","08:32","寒露"],["2091-10-23","11:53","霜降"],["2091-11-07","12:21","立冬"],["2091-11-22","10:01","小雪"],["2091-12-07","05:39","大雪"],["2091-12-21","23:39","冬至"],["2092-01-05","17:02","小寒"],["2092-01-20","10:17","大寒"],["2092-02-04","04:30","立春"],["2092-02-19","00:07","雨水"],["2092-03-04","22:03","驚蟄"],["2092-03-19","22:34","春分"],["2092-04-04","02:15","清明"],["2092-04-19","09:00","穀雨"],["2092-05-04","18:57","立夏"],["2092-05-20","07:37","小滿"],["2092-06-04","22:39","芒種"],["2092-06-20","15:16","夏至"],["2092-07-06","08:42","小暑"],["2092-07-22","02:09","大暑"],["2092-08-06","18:37","立秋"],["2092-08-22","09:31","處暑"],["2092-09-06","21:57","白露"],["2092-09-22","07:43","秋分"],["2092-10-07","14:12","寒露"],["2092-10-22","17:43","霜降"],["2092-11-06","18:02","立冬"],["2092-11-21","15:51","小雪"],["2092-12-06","11:22","大雪"],["2092-12-21","05:33","冬至"],["2093-01-04","22:48","小寒"],["2093-01-19","16:15","大寒"],["2093-02-03","10:19","立春"],["2093-02-18","06:07","雨水"],["2093-03-05","03:55","驚蟄"],["2093-03-20","04:35","春分"],["2093-04-04","08:07","清明"],["2093-04-19","14:59","穀雨"],["2093-05-05","00:47","立夏"],["2093-05-20","13:33","小滿"],["2093-06-05","04:27","芒種"],["2093-06-20","21:08","夏至"],["2093-07-06","14:31","小暑"],["2093-07-22","07:58","大暑"],["2093-08-07","00:29","立秋"],["2093-08-22","15:19","處暑"],["2093-09-07","03:51","白露"],["2093-09-22","13:30","秋分"],["2093-10-07","20:07","寒露"],["2093-10-22","23:29","霜降"],["2093-11-06","23:57","立冬"],["2093-11-21","21:38","小雪"],["2093-12-06","17:18","大雪"],["2093-12-21","11:22","冬至"],["2094-01-05","04:46","小寒"],["2094-01-19","22:05","大寒"],["2094-02-03","16:18","立春"],["2094-02-18","11:57","雨水"],["2094-03-05","09:52","驚蟄"],["2094-03-20","10:23","春分"],["2094-04-04","14:01","清明"],["2094-04-19","20:42","穀雨"],["2094-05-05","06:37","立夏"],["2094-05-20","19:11","小滿"],["2094-06-05","10:13","芒種"],["2094-06-21","02:43","夏至"],["2094-07-06","20:15","小暑"],["2094-07-22","13:35","大暑"],["2094-08-07","06:12","立秋"],["2094-08-22","21:01","處暑"],["2094-09-07","09:37","白露"],["2094-09-22","19:17","秋分"],["2094-10-08","01:56","寒露"],["2094-10-23","05:21","霜降"],["2094-11-07","05:48","立冬"],["2094-11-22","03:32","小雪"],["2094-12-06","23:09","大雪"],["2094-12-21","17:14","冬至"],["2095-01-05","10:36","小寒"],["2095-01-20","03:57","大寒"],["2095-02-03","22:08","立春"],["2095-02-18","17:49","雨水"],["2095-03-05","15:43","驚蟄"],["2095-03-20","16:16","春分"],["2095-04-04","19:52","清明"],["2095-04-20","02:37","穀雨"],["2095-05-05","12:27","立夏"],["2095-05-21","01:07","小滿"],["2095-06-05","16:01","芒種"],["2095-06-21","08:40","夏至"],["2095-07-07","02:02","小暑"],["2095-07-22","19:32","大暑"],["2095-08-07","12:00","立秋"],["2095-08-23","02:57","處暑"],["2095-09-07","15:24","白露"],["2095-09-23","01:12","秋分"],["2095-10-08","07:43","寒露"],["2095-10-23","11:14","霜降"],["2095-11-07","11:34","立冬"],["2095-11-22","09:22","小雪"],["2095-12-07","04:53","大雪"],["2095-12-21","23:02","冬至"],["2096-01-05","16:17","小寒"],["2096-01-20","09:42","大寒"],["2096-02-04","03:48","立春"],["2096-02-18","23:35","雨水"],["2096-03-04","21:24","驚蟄"],["2096-03-19","22:04","春分"],["2096-04-04","01:37","清明"],["2096-04-19","08:28","穀雨"],["2096-05-04","18:17","立夏"],["2096-05-20","06:59","小滿"],["2096-06-04","21:55","芒種"],["2096-06-20","14:32","夏至"],["2096-07-06","07:58","小暑"],["2096-07-22","01:20","大暑"],["2096-08-06","17:54","立秋"],["2096-08-22","08:43","處暑"],["2096-09-06","21:18","白露"],["2096-09-22","06:56","秋分"],["2096-10-07","13:36","寒露"],["2096-10-22","16:57","霜降"],["2096-11-06","17:27","立冬"],["2096-11-21","15:06","小雪"],["2096-12-06","10:47","大雪"],["2096-12-21","04:47","冬至"],["2097-01-04","22:12","小寒"],["2097-01-19","15:28","大寒"],["2097-02-03","09:43","立春"],["2097-02-18","05:21","雨水"],["2097-03-05","03:19","驚蟄"],["2097-03-20","03:49","春分"],["2097-04-04","07:31","清明"],["2097-04-19","14:12","穀雨"],["2097-05-05","00:09","立夏"],["2097-05-20","12:43","小滿"],["2097-06-05","03:45","芒種"],["2097-06-20","20:14","夏至"],["2097-07-06","13:42","小暑"],["2097-07-22","07:02","大暑"],["2097-08-06","23:34","立秋"],["2097-08-22","14:23","處暑"],["2097-09-07","02:54","白露"],["2097-09-22","12:37","秋分"],["2097-10-07","19:12","寒露"],["2097-10-22","22:41","霜降"],["2097-11-06","23:05","立冬"],["2097-11-21","20:54","小雪"],["2097-12-06","16:29","大雪"],["2097-12-21","10:38","冬至"],["2098-01-05","03:57","小寒"],["2098-01-19","21:22","大寒"],["2098-02-03","15:30","立春"],["2098-02-18","11:14","雨水"],["2098-03-05","09:05","驚蟄"],["2098-03-20","09:41","春分"],["2098-04-04","13:14","清明"],["2098-04-19","20:03","穀雨"],["2098-05-05","05:50","立夏"],["2098-05-20","18:33","小滿"],["2098-06-05","09:24","芒種"],["2098-06-21","02:04","夏至"],["2098-07-06","19:23","小暑"],["2098-07-22","12:52","大暑"],["2098-08-07","05:18","立秋"],["2098-08-22","20:13","處暑"],["2098-09-07","08:40","白露"],["2098-09-22","18:25","秋分"],["2098-10-08","00:59","寒露"],["2098-10-23","04:28","霜降"],["2098-11-07","04:52","立冬"],["2098-11-22","02:39","小雪"],["2098-12-06","22:14","大雪"],["2098-12-21","16:22","冬至"],["2099-01-05","09:40","小寒"],["2099-01-20","03:03","大寒"],["2099-02-03","21:11","立春"],["2099-02-18","16:54","雨水"],["2099-03-05","14:44","驚蟄"],["2099-03-20","15:19","春分"],["2099-04-04","18:52","清明"],["2099-04-20","01:39","穀雨"],["2099-05-05","11:30","立夏"],["2099-05-21","00:09","小滿"],["2099-06-05","15:09","芒種"],["2099-06-21","07:43","夏至"],["2099-07-07","01:13","小暑"],["2099-07-22","18:34","大暑"],["2099-08-07","11:11","立秋"],["2099-08-23","01:58","處暑"],["2099-09-07","14:35","白露"],["2099-09-23","00:12","秋分"],["2099-10-08","06:53","寒露"],["2099-10-23","10:14","霜降"],["2099-11-07","10:44","立冬"],["2099-11-22","08:24","小雪"],["2099-12-07","04:04","大雪"],["2099-12-21","22:05","冬至"],["2100-01-05","15:30","小寒"],["2100-01-20","08:47","大寒"],["2100-02-04","03:01","立春"],["2100-02-18","22:38","雨水"],["2100-03-05","20:36","驚蟄"],["2100-03-20","21:05","春分"],["2100-04-05","00:45","清明"],["2100-04-20","07:26","穀雨"],["2100-05-05","17:22","立夏"],["2100-05-21","05:58","小滿"],["2100-06-05","20:59","芒種"],["2100-06-21","13:33","夏至"],["2100-07-07","07:00","小暑"],["2100-07-23","00:25","大暑"],["2100-08-07","16:55","立秋"],["2100-08-23","07:49","處暑"],["2100-09-07","20:16","白露"],["2100-09-23","06:02","秋分"],["2100-10-08","12:32","寒露"],["2100-10-23","16:02","霜降"],["2100-11-07","16:21","立冬"],["2100-11-22","14:10","小雪"],["2100-12-07","09:41","大雪"],["2100-12-22","03:52","冬至"]]};
+const BRANCH='子丑寅卯辰巳午未申酉戌亥', NAMES=['年柱','月柱','日柱','時柱'];
+const FIRST='2026-01-01',LAST='2100-12-31',DAY=86400000;
+const NUM=[1,2,3,4,6,7,8,9];
+const GUA='坤震坎兌艮離巽乾', XIANG='地雷水澤山火風天', XUAN=[1,8,7,4,6,3,2,9];
+const ELEMENT={1:'水',2:'火',3:'木',4:'金',6:'水',7:'火',8:'木',9:'金'};
+const PAIR_GEN={'1-6':'一六共宗','2-7':'二七同道','3-8':'三八為朋','4-9':'四九為友'};
+const PAIR_TWO={'1-3':'一三','2-4':'二四','6-8':'六八','7-9':'七九'};
+const PAIR_TEN={'1-9':'天地定位','2-8':'雷風相薄','3-7':'水火不相射','4-6':'山澤通氣'};
+const PAIR_FIVE={'1-4':'坤兌合五','2-3':'巽離合五','6-9':'艮乾合十五','7-8':'坎震合十五'};
+const STAR={1:'貪狼',2:'巨門',3:'祿存',4:'文曲',6:'武曲',7:'破軍',8:'左輔',9:'右弼'};
+const JIE={'立春':0,'驚蟄':1,'清明':2,'立夏':3,'芒種':4,'小暑':5,'立秋':6,'白露':7,'寒露':8,'立冬':9,'大雪':10,'小寒':11};
+const mod=(x,n)=>((x%n)+n)%n;
+const pairKey=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const hanNumeral=n=>'〇一二三四五六七八九'[n];
+const gzYear=(y,before=false)=>GANZHI[mod(y-1984-(before?1:0),60)];
+const pad=n=>String(n).padStart(2,'0');
+const parseDay=d=>Date.parse(d+'T00:00:00Z');
+const dayName=n=>new Date(n).toISOString().slice(0,10);
+const moveDay=(d,delta)=>dayName(parseDay(d)+delta*DAY);
+const fmtMinute=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const timeLabel=s=>fmtMinute(s.start)+'–'+fmtMinute(s.end);
+const branchLabel=s=>s.branch==='子'?(s.start<60?'早子':'晚子'):s.branch+'時';
+const goodDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=FIRST&&d<=LAST&&Number.isFinite(parseDay(d))&&dayName(parseDay(d))===d;
+function buildGua(gz,name) {
+  // 初爻為最低位。上下卦逐爻相同取陰，相異取陽。
+  const u=name[1]==='為'?GUA.indexOf(name[0]):XIANG.indexOf(name[0]);
+  const l=name[1]==='為'?u:XIANG.indexOf(name[1]);
+  if(u<0||l<0)throw Error('卦名錯誤 '+name);
+  return {gz,name,u,l,xuan:XUAN[u],yun:XUAN[u^l],trigram:GUA[u],derived:GUA[u^l],element:ELEMENT[XUAN[u]]};
+}
+const GANZHI=SOURCE.table.map(([gz,name,x,y])=>{
+  const v=buildGua(gz,name);
+  if(v.xuan!==x||v.yun!==y)throw Error(gz+' 卦數不符');
+  return v;
+});
+const GZMAP=Object.fromEntries(GANZHI.map(v=>[v.gz,v]));
+const terms=SOURCE.terms.map(([day,time,name])=>({day,time,name,minute:Number(time.slice(0,2))*60+Number(time.slice(3)),stamp:Date.parse(day+'T'+time+':00Z'),jie:Object.hasOwn(JIE,name)}));
+const jieTerms=terms.filter(t=>t.jie);
+const termOn=new Map(terms.map(t=>[t.day,t]));
+const springs=new Map(jieTerms.filter(t=>t.name==='立春').map(t=>[+t.day.slice(0,4),t]));
+function jieBefore(stamp){
+  let lo=0,hi=jieTerms.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(jieTerms[mid].stamp<=stamp)lo=mid+1;else hi=mid}
+  return jieTerms[lo-1];
+}
+function getPillars(day,minute,dayChange='00'){
+  // 以 UTC 欄位表示臺灣本地鐘面時間，以免裝置時區造成日界漂移。
+  const base=parseDay(day),stamp=base+minute*60000,y=+day.slice(0,4);
+  const year=y-(stamp<springs.get(y).stamp?1:0),yearIndex=mod(year-1984,60);
+  const jie=jieBefore(stamp),offset=jie?JIE[jie.name]:10;
+  const monthIndex=((yearIndex%5)*12+2+offset)%60;
+  const dayIndex=mod(43+(base-Date.UTC(2027,6,27))/DAY+(dayChange==='23'&&minute>=1380?1:0),60);
+  const hourIndex=((dayIndex%5)*12+Math.floor((minute+60)/120)%12)%60;
+  return [GANZHI[yearIndex],GANZHI[monthIndex],GANZHI[dayIndex],GANZHI[hourIndex]];
+}
+function rel(guest,host){
+  const seq='木火土金水',i=seq.indexOf(guest),j=seq.indexOf(host);
+  if(!guest||!host||i<0||j<0)return '待定';
+  return ['比和','生入','剋入','剋出','生出'][mod(j-i,5)];
+}
+const isBad=r=>r==='生出'||r==='剋出';
+const verdict=r=>!r||r==='待定'?'待定':isBad(r)?'凶':'吉';
+function pairInfo(v,d) {
+  const k=pairKey(v.xuan,d.xuan),t=pairKey(v.yun,d.yun),x=[],y=[];
+  if(PAIR_GEN[k])x.push('合生成・'+PAIR_GEN[k]);
+  if(PAIR_TEN[k])x.push('合十・'+PAIR_TEN[k]);
+  if(PAIR_FIVE[k])x.push('卦氣相通・'+PAIR_FIVE[k]);
+  if(v.xuan===d.xuan)x.push('同數 '+d.xuan);
+  if(PAIR_TWO[t])y.push('顛倒挨星・'+PAIR_TWO[t]);
+  if(PAIR_GEN[t])y.push('合生成・'+PAIR_GEN[t]);
+  if(PAIR_TEN[t])y.push('合十・'+STAR[d.yun]);
+  if(v.yun===d.yun)y.push('同'+hanNumeral(d.yun)+'運');
+  return {x,y};
+}
+function comparePillars(p){
+  return [0,1,3].map(i=>({i,other:p[i],rel:rel(p[i].element,p[2].element),...pairInfo(p[i],p[2])}));
+}
+function analyse(p){
+  const comparisons=comparePillars(p),xpure=p.every(v=>v.xuan===p[2].xuan),ypure=p.every(v=>v.yun===p[2].yun);
+  const totals=[];
+  if(xpure)totals.push('玄空一卦純清・全'+GUA[XUAN.indexOf(p[2].xuan)]+'卦（'+p[2].xuan+'）');
+  if(ypure)totals.push('卦運一卦純清・全'+hanNumeral(p[2].yun)+'運');
+  const match=(field,group,title)=>{
+    const n=[...new Set(p.map(v=>v[field]))].sort((a,b)=>a-b);
+    if(n.length!==2||!group[n.join('-')])return;
+    const v=group[n.join('-')],digits=field==='yun'?n.map(hanNumeral):n;
+    const extra=(field==='yun'&&group===PAIR_TEN)?STAR[p[2].yun]:group===PAIR_TWO?'骨肉一家':v;
+    const allOther=comparisons.every(c=>c.other[field]!==p[2][field]);
+    totals.push(title+'・四柱屬'+digits.join('、')+'（'+extra+(allOther?'，三柱皆合日':'')+'）');
+  };
+  match('xuan',PAIR_GEN,'玄空合生成');match('xuan',PAIR_TEN,'玄空合十');match('xuan',PAIR_FIVE,'玄空卦氣相通');
+  match('yun',PAIR_TWO,'卦運顛倒挨星');match('yun',PAIR_GEN,'卦運合生成');match('yun',PAIR_TEN,'卦運合十挨星');
+  return {comparisons,xpure,ypure,totals};
+}
+function segmentsFor(day,mode='00'){
+  const term=termOn.get(day);
+  const groups=Array.from(BRANCH,branch=>({branch,segments:[]}));
+  const breaks=[0,...Array.from({length:12},(_,i)=>60+120*i),1440];
+  if(term?.jie&&!breaks.includes(term.minute))breaks.push(term.minute);
+  breaks.sort((a,b)=>a-b);
+  for(let i=0;i<breaks.length-1;i++){
+    const start=breaks[i],end=breaks[i+1],g=groups[Math.floor((start+60)/120)%12];
+    const p=getPillars(day,start,mode),analysis=analyse(p);
+    g.segments.push({day,mode,branch:g.branch,start,end,p,analysis,term:term?.jie&&term.minute===start?term.name:null,key:[day,mode,start,end].join('_')});
+  }
+  return groups;
+}
+// 坐山位置與六十干支分開建表。圓圖仍保留完整分界，排除卦不參與自動判課。
+const SHAN='子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬';
+const MOUNTAINS=Array.from(SHAN,(s,i)=>s+'山'+SHAN[(i+12)%24]+'向');
+const SPAN=360/64;
+const shortName=v=>v.name[1]==='為'?v.name[0]:v.name.slice(2);
+const EXCLUDED={復:'地雷復',姤:'天風姤',革:'澤火革',蒙:'山水蒙'};
+const ringNames='復 頤 屯 益 震 噬嗑 隨 無妄 明夷 賁 既濟 家人 豐 離 革 同人 臨 損 節 中孚 歸妹 睽 兌 履 泰 大畜 需 小畜 大壯 大有 夬 乾 姤 大過 鼎 恆 巽 井 蠱 升 訟 困 未濟 解 渙 坎 蒙 師 遯 咸 旅 小過 漸 蹇 艮 謙 否 萃 晉 豫 觀 比 剝 坤'.split(' ');
+const RING=ringNames.map((name,i)=>{
+  const v=GANZHI.find(x=>shortName(x)===name);
+  if(!v&&!EXCLUDED[name])throw Error('坐山卦未配對 '+name);
+  return {v,i,name:v?.name||EXCLUDED[name],start:i*SPAN,end:(i+1)*SPAN};
+});
+function degreeInfo(d){
+  if(!Number.isFinite(d)||d<0||d>360)throw Error('請輸入 0 到 360 度');
+  const deg=d===360?0:d,idx=Math.floor(deg/SPAN);
+  const atGua=deg%SPAN===0,atShan=(deg+7.5)%15===0;
+  const m=Math.floor((deg+7.5)/15)%24;
+  return {m,deg,atGua,atShan,slots:atGua?[RING[mod(idx-1,64)],RING[idx]]:[RING[idx]]};
+}
+function mountainSlots(i){
+  const start=i*15-7.5,end=start+15;
+  const result=[];
+  for(let n=Math.floor(start/SPAN);n<Math.ceil(end/SPAN);n++){
+    const t=RING[mod(n,64)],offset=n<0?360:0;
+    result.push({...t,start:Math.max(start,n*SPAN)+offset,end:Math.min(end,(n+1)*SPAN)+offset});
+  }
+  return result;
+}
+function landByNum(n){return {name:GUA[XUAN.indexOf(n)]+'卦',xuan:n,element:ELEMENT[n],yun:null}}
+
+function judge(s,c={}){
+ const {person,land}=c,p=s.p,day=p[2],a=s.analysis,base=a.comparisons.map(x=>x.rel);
+ const toPerson=person?p.map(v=>rel(v.element,person.element)):[];
+ const dayLand=land&&c.useDayLand!==false?rel(day.element,land.element):null;
+ const landPerson=land&&person&&c.useLandPerson!==false?rel(land.element,person.element):null;
+ const all=a.comparisons.map(t=>({g:NAMES[t.i],h:'日柱',r:t.rel}));
+ toPerson.forEach((r,i)=>all.push({g:NAMES[i],h:'人命',r}));
+ if(dayLand)all.push({g:'日柱',h:'坐山',r:dayLand});
+ if(landPerson)all.push({g:'坐山',h:'人命',r:landPerson});
+ return {all,toPerson,dayLand,landPerson,base,hour:base[2],timeGood:!isBad(base[2]),hourLife:toPerson[3]||''};
+}
+
+function daily(day,mode,c){
+  return segmentsFor(day,mode).flatMap(g=>g.segments).sort((a,b)=>a.start-b.start).map(s=>({...s,j:judge(s,c)}));
+}
+const API={GANZHI,GZMAP,SOURCE,terms,jieTerms,jieBefore,rel,isBad,hanNumeral,analyse,comparePillars,segmentsFor,getPillars,goodDate,dayName,gzYear,judge,daily,moveDay,fmtMinute,degreeInfo,mountainSlots,landByNum,MOUNTAINS,RING,STAR,pairInfo,branchLabel,timeLabel};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;
+
+
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),id=x=>document.getElementById(x);
+const ico=x=>`<svg class="ico" aria-hidden="true"><use href="#icon-${x}"/></svg>`;
+$$('[data-ico]').forEach(x=>x.outerHTML=ico(x.dataset.ico));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(value,label,off=false)=>`<option value="${esc(value)}"${off?' disabled':''}>${esc(label)}</option>`;
+const color=r=>r==='待定'?'w':isBad(r)?'b':'g';
+const numWord=v=>v.xuan+' '+v.element+(v.yun?'・'+hanNumeral(v.yun)+'運':'');
+const valWord=v=>v.name+' '+numWord(v);
+const date=id('queryDate'),person=id('person'),mount=id('mount'),land=id('land'),mode=id('dayChange'),degree=id('degree'),birth=id('birth'),spring=id('spring');
+const mobile=matchMedia('(max-width:1020px)');
+let birthMode=false,degMode=false,filter='all',current=[],shown=[],focus=null,settings={},activeGua=[],invalidLand='',mtMessage='',fixedMountain='',dayValue='';
+const saved=new Map();
+function todayTW(){
+ const t=new Date(Date.now()+8*3600000);
+ return {day:t.toISOString().slice(0,10),minute:t.getUTCHours()*60+t.getUTCMinutes()};
+}
+function lunar(day){
+ try {
+  const fmt=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric',timeZone:'UTC'});
+  if(fmt.resolvedOptions().calendar!=='chinese')return '';
+  const p=fmt.formatToParts(new Date(parseDay(day))),m=p.find(t=>t.type==='month')?.value,n=Number(p.find(t=>t.type==='day')?.value);
+  const v=n===10?'初十':n===20?'二十':n===30?'三十':(n<10?'初':n<20?'十':'廿')+hanNumeral(n%10);
+  return n&&m?'農曆'+m+v:'';
+ }catch{return ''}
+}
+const week=day=>'星期'+'日一二三四五六'[new Date(parseDay(day)).getUTCDay()];
+const md=d=>Number(d.slice(5,7))+'月'+Number(d.slice(-2))+'日';
+function lines(n,count,w,dy){
+ return Array.from({length:count},(_,i)=>{
+   const y=(count-1-i)*dy;
+   return n>>i&1?`<path d="M0 ${y}H${w}"/>`:`<path d="M0 ${y}H${w*.405}M${w*.595} ${y}H${w}"/>`;
+ }).join('');
+}
+function guaSVG(v){
+ return `<svg viewBox="0 -1.6 32 33.2" class="smallgua" stroke="currentColor" stroke-width="3.2" aria-hidden="true">${lines((v.u<<3)|v.l,6,32,6)}</svg>`;
+}
+function dial(index){
+ const rad=(i,n)=>i*Math.PI*2/n, pos=(i,n,r)=>[80-Math.sin(rad(i,n))*r,80+Math.cos(rad(i,n))*r];
+ // 自正下方子位順時針，每支前進 30°。文字、標點及指針同用這個方向。
+ let ticks='',characters='';
+ for(let i=0;i<72;i++){
+   const major=i%6===0;
+   ticks+=`<path d="M${pos(i,72,major?65:69)}L${pos(i,72,73)}" stroke-width="${major?1.5:.65}" opacity="${major?.86:.53}" />`;
+ }
+ for(let i=0;i<12;i++){
+   const [x,y]=pos(i,12,50),on=i===index;
+   characters+=`${on?`<circle cx="${x}" cy="${y}" r="11.6" fill="#f2d192"/>`:''}<text x="${x}" y="${y+.7}" text-anchor="middle" dominant-baseline="middle" font-size="${on?15:13}" fill="${on?'#122534':'#ebd3a4'}" font-weight="${on?700:500}">${BRANCH[i]}</text>`;
+ }
+ return `<svg class="dial" viewBox="0 0 160 160" role="img" aria-label="十二地支順時針排列，下方為子、左方為卯、上方為午、右方為酉。現在指向${BRANCH[index]}。"><g stroke="#dcbe84" fill="none">
+ <circle cx="80" cy="80" r="76" opacity=".5"/><circle cx="80" cy="80" r="63" opacity=".55"/><circle cx="80" cy="80" r="36" opacity=".55"/>${ticks}
+ <g transform="rotate(${30*index} 80 80)"><path d="M80 112 75.6 80 80 48 84.4 80Z" stroke="#f3d296"/><path d="M80 112 75.6 80h8.8Z" fill="#f3d296"/><circle cx="80" cy="80" r="3" fill="#163345"/></g></g>${characters}</svg>`;
+}
+function scene(){
+ let ridges='';
+ const levels=[[89,16,1.33,'#224957'],[93,20,2.4,'#1d404d'],[98,14,3.6,'#163844'],[115,18,.1,'#13303e'],[126,18,2.2,'#112b39']];
+ levels.forEach(([h,a,k,fill],i)=>{
+   let path='';
+   for(let x=0;x<=560;x+=2){
+     const y=h+a*Math.sin(x/62+k)+a*.45*Math.cos(x/25+2*k)+2.2*Math.sin(x/6+k)+Math.sin(x/3.4)*1.4+Math.sin(17*x+i);
+     path+=(x?'L':'M')+x+','+y.toFixed(1);
+   }
+   ridges+=`<path d="${path}V150H0Z" fill="${fill}" stroke="${i===2?'#d5b47b82':'#84abb559'}" stroke-width=".8"/>`;
+ });
+ return `<svg class="scene" viewBox="0 0 560 138" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="mist" x1="0" x2="1"><stop stop-color="#132a39" stop-opacity=".96"/><stop offset=".6" stop-color="#163643" stop-opacity=".1"/><stop offset="1" stop-color="#0e2534" stop-opacity=".67"/></linearGradient></defs>
+ <circle cx="295" cy="77" r="30" fill="#edc782" opacity=".85"/><circle cx="295" cy="77" r="38" fill="none" stroke="#edc782" opacity=".34"/>
+ ${ridges}<path d="M201 52h109m-53 9h93m-140 8h75m29-30h27m-92-7h22" stroke="#f5d79f" opacity=".25"/><rect width="560" height="138" fill="url(#mist)"/></svg>`;
+}
+const sceneHTML=scene();
+for(let g=0;g<6;g++){
+ const list=GANZHI.slice(g*10,g*10+10);
+ person.insertAdjacentHTML('beforeend',`<optgroup label="${list[0].gz}旬">${list.map(v=>opt(v.gz,v.gz+'　'+numWord(v))).join('')}</optgroup>`);
+}
+mount.insertAdjacentHTML('beforeend',MOUNTAINS.map((n,i)=>opt(i,n)).join(''));
+id('keyGrid').innerHTML=NUM.map(n=>`<span class="e${ELEMENT[n]}">${GUA[XUAN.indexOf(n)]}　${n} ${ELEMENT[n]}</span>`).join('');
+id('lookUp').innerHTML=`<table><thead><tr><th>干支</th><th>卦名</th><th>玄空數</th><th>取卦</th><th>卦運</th></tr></thead><tbody>${GANZHI.map(v=>`<tr><td>${v.gz}</td><td>${v.name}</td><td>${v.xuan} ${v.element}</td><td>${v.derived}</td><td>${hanNumeral(v.yun)}</td></tr>`).join('')}</tbody></table>`;
+
+
+function switchLayout(){
+ person.hidden=birthMode;id('birthLine').hidden=!birthMode;
+ id('personLabel').htmlFor=birthMode?'birth':'person';
+ id('birthSwitch').textContent=birthMode?'改用干支':'依生年換算';
+ id('birthSwitch').setAttribute('aria-pressed',birthMode);
+ mount.hidden=degMode;id('degreeLine').hidden=!degMode;
+ id('mountLabel').htmlFor=degMode?'degree':'mount';
+ id('degSwitch').textContent=degMode?'選二十四山':'輸入坐度';
+ id('degSwitch').setAttribute('aria-pressed',degMode);
+}
+function loadLand(defaultChoice){
+ let slots=[];invalidLand='';fixedMountain='';mtMessage='';
+ let auto='',tip='選坐卦或已知數',onlyManual=false;
+ const d=degree.value.trim();
+ if(degMode&&d){
+   if(!/^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(d)||+d>360){
+     invalidLand='坐度請填 0 到 360 之間的數字。';tip='請修正坐度';
+   }else{
+     const q=degreeInfo(+d);
+     slots=q.slots;
+     fixedMountain=(q.atShan?SHAN[mod(q.m-1,24)]+'、'+SHAN[q.m]+'山交界':MOUNTAINS[q.m])+' '+d+'°';
+     if(q.atGua||q.atShan){
+       mtMessage='坐度在'+(q.atGua?'卦':'山')+'界，請核定後選取坐卦或玄空數。';tip='壓線，請核定';
+     }else if(!slots[0].v){
+       onlyManual=true;mtMessage=slots[0].name+'為排除卦，不自動判課。請核對坐度或改用已確認的玄空數。';tip='落入排除卦';
+     }else auto='g'+slots[0].v.gz;
+   }
+ }else if(!degMode&&mount.value!==''){
+   const i=+mount.value;
+   fixedMountain=MOUNTAINS[i];slots=mountainSlots(i);tip='請確認坐卦';
+   mtMessage=fixedMountain+'有多個坐卦，請按實測坐度選取，或直接指定玄空數。';
+ }
+ activeGua=slots.filter(t=>t.v);
+ let list=opt('',tip);
+ if(slots.length&&!onlyManual)list+='<optgroup label="坐卦與度數">'+slots.map(t=>opt(t.v?'g'+t.v.gz:'excluded',`${t.name}　${t.start}°–${t.end}°`+(t.v?'':'（排除）'),!t.v)).join('')+'</optgroup>';
+ list+='<optgroup label="已知坐山玄空數">'+NUM.map(n=>opt('n'+n,`${n} ${ELEMENT[n]}　${GUA[XUAN.indexOf(n)]}卦`)).join('')+'</optgroup>';
+ if(!slots.length)list+='<optgroup label="依六十甲子選坐卦">'+GANZHI.map(v=>opt('g'+v.gz,`${v.name}　${v.gz}・${v.xuan}${v.element}`)).join('')+'</optgroup>';
+ land.innerHTML=list;
+ land.disabled=!!invalidLand;
+ land.value=defaultChoice??auto;
+ if(land.selectedIndex<0)land.value='';
+}
+function previewMountain(t,life){
+ const result=life?rel(t.v.element,life.element):null;
+ return '<button class="choice" data-slot="g'+t.v.gz+'"><span>'+t.name+'　'+t.v.xuan+t.v.element+'・'+t.start+'°–'+t.end+'°</span>'+(result?'<span class="'+color(result)+'">對命 '+result+'・'+verdict(result)+'</span>':'')+'</button>';
+}
+function readConfig(){
+ const msg=[],bits=[];
+ const val=birth.value.trim();
+ let life=null;
+ if(!birthMode)life=GZMAP[person.value]||null;
+ else if(val){
+   if(!/^\d{4}$/.test(val)||Number(val)<1000||Number(val)>9999)msg.push('人命請輸入四位數西元生年，並確認立春前後。');
+   else life=gzYear(+val,spring.value==='before');
+ }
+ if(invalidLand)msg.push(invalidLand);
+ const lv=land.value;
+ const mt=lv.startsWith('g')?GZMAP[lv.slice(1)]:lv.startsWith('n')?landByNum(+lv.slice(1)):null;
+ if(!mt&&fixedMountain)msg.push(mtMessage||'請確認坐卦或已知玄空數。');
+ if(life)bits.push(`<span><b>人命</b>${life.gz}　${valWord(life)}</span>`);
+ const mtName=[fixedMountain,mt?valWord(mt):'',mt&&lv.startsWith('n')?'（指定數）':''].filter(Boolean).join(' ');
+ if(mtName)bits.push(`<span><b>坐山</b>${esc(mtName)}</span>`);
+ id('conditions').hidden=bits.length===0;
+ id('summary').innerHTML=bits.join('');
+ id('closedSummary').textContent=[life?.gz,mtName||''].filter(Boolean).join('　');
+ if(msg.length)id('advanced').open=true;
+ id('switches').hidden=!mt;
+ id('dayLandWrap').hidden=!mt;
+ id('landPersonWrap').hidden=!mt||!life;
+ const more=activeGua.length&&fixedMountain&&!mt&&!invalidLand;
+ id('mtHelp').hidden=msg.length===0;
+ id('mtHelp').innerHTML=esc(msg.join(' '))+(more?`<div>${activeGua.map(t=>previewMountain(t,life)).join('')}</div>`:'');
+ return {person:life,land:mt,mtName,useDayLand:id('useDayLand').checked,useLandPerson:id('useLandPerson').checked,incomplete:msg.length>0};
+}
+function snapshot(){
+ return {date:date.value,mode:mode.value,birthMode,birth:birthMode?birth.value:'',spring:birthMode?spring.value:'after',person:birthMode?'':person.value,degMode,degree:degMode?degree.value:'',mount:degMode?'':mount.value,land:land.value,useDayLand:id('useDayLand').checked,useLandPerson:id('useLandPerson').checked};
+}
+function resetConditions(){
+ birthMode=false;degMode=false;birth.value='';person.value='';spring.value='after';mount.value='';degree.value='';
+ id('useDayLand').checked=true;id('useLandPerson').checked=true;switchLayout();loadLand();
+}
+function restore(q){
+ birthMode=q.birthMode;degMode=q.degMode;switchLayout();date.value=q.date;mode.value=q.mode;
+ birth.value=q.birth;person.value=q.person;spring.value=q.spring;mount.value=q.mount;degree.value=q.degree;
+ id('useDayLand').checked=q.useDayLand;id('useLandPerson').checked=q.useLandPerson;loadLand(q.land);
+}
+function entryKey(s,c=settings){
+ return [s.key,c.person?.gz||'-',c.mtName||'-',c.land&&c.useDayLand?1:0,c.land&&c.person&&c.useLandPerson?1:0].join('|');
+}
+
+function segmentCard(s){
+ const j=s.j,picked=saved.has(entryKey(s)),active=s===focus;
+ const label=branchLabel(s)+' '+timeLabel(s)+' '+s.p.map((v,i)=>NAMES[i]+v.gz).join(' ')+' 時對日'+j.hour+(j.hourLife?' 時對命'+j.hourLife:'');
+ const p=s.p.map((v,i)=>`<span class="pillar"><span class="label">${NAMES[i]}</span><span class="sub e${v.element}">玄空 ${v.xuan}${v.element}</span><strong class="gz">${v.gz}</strong><span class="sub">卦運 ${hanNumeral(v.yun)}</span></span>`).join('');
+ const pairs=s.analysis.comparisons.flatMap(c=>[...c.x.map(x=>[NAMES[c.i]+'玄空',x]),...c.y.map(x=>[NAMES[c.i]+'卦運',x])]).filter(([,x])=>!x.startsWith('同'));
+ const tagList=s.analysis.totals.map(t=>`<span class="tag" title="${t}">${t.split('・')[0]}</span>`);
+ const tags=tagList.length?tagList:pairs.map(([k,v])=>`<span class="tag match" title="${k}${v}">${k}${v.split('・')[0]}</span>`);
+ const sub=s.branch==='子'?branchLabel(s)+'　':'';
+ const row=(name,items)=>`<span class="rline"><span class="rlabel">${name}</span>${items.map(v=>`<span class="${v?color(v):'w'}">${v||'主'}</span>`).join('')}</span>`;
+ return `<div class="seg hour-row${active?' current':''}" data-start="${s.start}">
+ <button class="rowButton" aria-label="${label}" aria-pressed="${active}">
+ <span class="seg-time"><span>${sub}${timeLabel(s)}${s.term?'・'+s.term+'後':''}</span><span class="badge ${color(j.hour)}">時對日・${j.hour}</span></span>
+ <span class="pillars">${p}</span>
+ <span class="branch-result">${row('對日柱',[j.base[0],j.base[1],null,j.hour])}${j.toPerson.length?row('對人命',j.toPerson):''}</span>
+ ${tags.length?`<span class="tags">${tags.join('')}</span>`:''}
+ </button>
+ <div class="seg-bottom"><button class="read-detail" aria-label="查看${branchLabel(s)} ${timeLabel(s)}詳解">${ico('book')}查看卦名與配對</button>
+ <button class="pick" aria-pressed="${picked}" ${settings.incomplete?'disabled':''} title="${picked?'取消候選':'加入候選'}" aria-label="${branchLabel(s)} ${timeLabel(s)} 加入候選">${ico('save')}<span>${picked?'已加入':'加入候選'}</span></button></div>
+ </div>`;
+}
+function hourCards(){
+ return Array.from(BRANCH,branch=>{
+  const segments=shown.filter(v=>v.branch===branch);
+  if(!segments.length)return '';
+  const times=segments.map(s=>timeLabel(s)).join(' ／ ');
+  return `<article class="panel hour-card${segments.length>1?' multi':''}" aria-label="${branch}時">
+  <div class="hour-head"><span class="hour-name">${branch}</span><div><h3 class="hour-title">${branch}時</h3><div class="hour-time">${times}</div></div><span class="badge neutral">${segments.length} 個時段</span></div>
+  <div class="segments">${segments.map(segmentCard).join('')}</div></article>`;
+ }).join('');
+}
+function render(target,resetFilter=false){
+ if(resetFilter)filter='all';
+ dayValue=date.value;settings=readConfig();
+ const valid=goodDate(dayValue);
+ id('dateErr').hidden=valid;
+ id('content').hidden=id('intro').hidden=id('notice').hidden=!valid;
+ id('prevDay').disabled=!valid||dayValue===FIRST;id('nextDay').disabled=!valid||dayValue===LAST;
+ id('export').disabled=id('print').disabled=!valid;
+ if(!valid){current=[];shown=[];focus=null;id('weekday').textContent='';return}
+ id('weekday').textContent=week(dayValue);
+ const t=termOn.get(dayValue);
+ id('solar').textContent=[dayValue.slice(0,4)+'年'+md(dayValue),lunar(dayValue),t?t.time+' '+t.name+(t.jie?'交節':''):''].filter(Boolean).join(' · ');
+ id('notice').innerHTML='<b>排盤口徑</b>　'+mode.value+' 時換日。子時分列當日 00:00–01:00 與 23:00–24:00。'+(t?'當日'+t.name+' '+t.time+(t.jie?' 交節，依交節時刻分列。':'。'):'')+'<br>以日柱為主，分別比對年、月、時柱。加入人命或坐山後，可查看各項主賓生剋。';
+ current=daily(dayValue,mode.value,settings);
+ $$('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===filter));
+ shown=filter==='all'?current:current.filter(s=>s.j.timeGood);
+ const now=todayTW();
+ const min=target??(focus?.day===dayValue?focus.start:now.day===dayValue?now.minute:null);
+ const matches=s=>min!=null&&s.start<=min&&min<s.end;
+ focus=shown.find(matches)||shown[0]||current.find(matches)||current[0];
+ id('hours').innerHTML=hourCards()||'<div class="empty">本日沒有符合篩選的時段。<button id="showAll">顯示全部時段</button></div>';
+ updateDetail();
+}
+
+function detailHTML(s,isMob){
+ const {p,j,analysis:a}=s,k=shown.indexOf(s),chosen=saved.has(entryKey(s)),c=settings;
+ const row=(label,cl,contents)=>`<div class="prow ${cl}"><span>${label}</span>${contents.join('')}</div>`;
+ const rText=r=>`<span class="${color(r)}">${r}</span>`;
+ const judgeRow=(r,label)=>r?`<span>${label}<b class="${color(r)}">${r}・${verdict(r)}</b></span>`:'';
+ const mapped=[j.base[0],j.base[1],null,j.base[2]];
+ const nums=p.map(v=>`<span class="xn e${v.element}">${v.xuan}<small>${v.element}</small></span>`);
+ const rt=a.comparisons.map(v=>`<tr><td>${NAMES[v.i]}</td><td>${v.x.join('、')||'—'}</td><td>${v.y.join('、')||'—'}</td></tr>`).join('');
+ const allPairs=j.all.map(t=>{
+   const obj=name=>name==='坐山'?c.land:name==='人命'?c.person:p[NAMES.indexOf(name)];
+   const guest=obj(t.g),host=obj(t.h);
+   const first=isBad(t.r)?host:guest,second=isBad(t.r)?guest:host;
+   const txt=t.r==='比和'?first.element+'同氣':first.element+t.r[0]+second.element;
+   return `<tr><td>${t.g} ${guest.xuan}${guest.element}</td><td>${t.h} ${host.xuan}${host.element}</td><td>${txt}</td><td class="${color(t.r)}">${t.r} ${verdict(t.r)}</td></tr>`;
+ }).join('');
+ return `${isMob?`<div class="dnav"><button data-step="-1" ${k<=0?'disabled':''}>${ico('left')}上一時段</button><button data-step="1" ${k>=shown.length-1?'disabled':''}>下一時段${ico('right')}</button><button data-pick class="${chosen?'savedOn':''}" ${c.incomplete?'disabled':''}>${ico('save')}${chosen?'已選':'候選'}</button><button data-close aria-label="關閉時課詳情">${ico('close')}</button></div>`:''}
+ <div class="dhead">${sceneHTML}${dial(BRANCH.indexOf(s.branch))}<div>
+    <div class="dtitle"><h3>${branchLabel(s)}</h3></div>
+    <div class="dtime"><span>${md(s.day)}</span><span>${timeLabel(s)}</span></div>
+    ${s.term?`<span class="w">${s.term}交節後</span>`:''}
+ </div></div>
+ <section class="pchart" aria-label="四柱卦數">
+  ${row('四柱','headingP',NAMES.map(t=>`<span>${t}</span>`))}
+  ${row('玄空數','xnums',nums)}
+  ${row('干支','stems',p.map(v=>`<strong>${v.gz}</strong>`))}
+  ${row('卦運','yuns',p.map(v=>`<span>${hanNumeral(v.yun)}</span>`))}
+  ${row('本卦','names',p.map(v=>`<span>${guaSVG(v)}${v.name}</span>`))}
+ </section>
+ <section class="dsection">
+ <h4>${ico('pan')}主賓生剋</h4>
+ ${row('對日柱','',mapped.map(r=>r?rText(r):'<span class="w">主</span>'))}
+ ${c.person?row('對人命','',j.toPerson.map(rText)):''}
+ ${(j.dayLand||j.landPerson)?`<div class="landcomp">${judgeRow(j.dayLand,'日柱對山')}${judgeRow(j.landPerson,'坐山對命')}</div>`:''}
+
+ </section>
+ <section class="extra">
+ ${a.totals.length?`<h4>${ico('bars')}四柱吉格</h4><div class="chips">${a.totals.map(v=>`<span class="chip">${v}</span>`).join('')}</div>`:''}
+ <details data-detail="rel"><summary>主賓比對明細（${j.all.length} 組）</summary>
+ <table><thead><tr><th>賓</th><th>主</th><th>五行</th><th>判斷</th></tr></thead><tbody>${allPairs}</tbody></table>
+ <p>以主為準，生入、剋入為進氣，生出、剋出為退氣。</p></details>
+ <details data-detail="pair"><summary>玄空數與卦運配對</summary>
+ <table><thead><tr><th>對日柱</th><th>玄空數</th><th>卦運</th></tr></thead><tbody>${rt}</tbody></table>
+ <p>${a.totals.length?'完整配組見上方四柱吉格。':'此段未合四柱吉格。'}單柱配對與整課分判。</p></details>
+ <details data-detail="calc"><summary>四柱卦數推演</summary>
+ <table><thead><tr><th>干支</th><th>上卦取數</th><th>上、下卦比爻</th><th>卦運</th></tr></thead><tbody>${p.map(v=>`<tr><td>${v.gz}</td><td>${v.trigram} ${v.xuan}${v.element}</td><td>${v.trigram}、${GUA[v.l]} 取${v.derived}</td><td>${hanNumeral(v.yun)}</td></tr>`).join('')}</tbody></table>
+ <p>上下卦三爻由下往上比對，同取陰、異取陽。</p></details>
+ </section>`;
+}
+function updateDetail(){
+ const mob=mobile.matches,area=id(mob?'mobBody':'detail'),other=id(mob?'detail':'mobBody');
+ other.innerHTML='';
+ const prevOpen=[...area.querySelectorAll('details[open]')].map(x=>x.dataset.detail);
+ area.innerHTML=!shown.length?'<div class="empty">目前篩選沒有時段可供判讀。<br>請調整篩選或查詢日期。</div>':detailHTML(focus,mob);
+ prevOpen.forEach(x=>{const target=area.querySelector('[data-detail="'+x+'"]');if(target)target.open=true});
+}
+function choose(s,open=false){
+ focus=s;
+ $$('.hour-row').forEach(r=>{
+   const selected=+r.dataset.start===s.start;r.classList.toggle('current',selected);r.querySelector('.rowButton').setAttribute('aria-pressed',selected);
+ });
+ updateDetail();
+ if(open&&mobile.matches){
+   if(!id('mobileD').open)id('mobileD').showModal();
+   id('mobileD').scrollTop=0;
+ }
+}
+function redrawMarks(){
+ id('count').textContent=saved.size;
+ $$('.hour-row').forEach(row=>{
+  const b=row.querySelector('.pick'),s=shown.find(v=>v.start===+row.dataset.start);
+  if(!s)return;
+  const has=saved.has(entryKey(s));b.setAttribute('aria-pressed',has);b.title=has?'取消候選':'加入候選';b.querySelector('span').textContent=has?'已加入':'加入候選';
+ });
+ if(mobile.matches&&id('mobileD').open)updateDetail();
+}
+function toggleSave(s){
+ if(settings.incomplete)return;
+ const key=entryKey(s);
+ if(saved.has(key))saved.delete(key);else saved.set(key,{s,c:settings,q:snapshot()});
+ redrawMarks();
+}
+function cfgText(c){
+ return [c.person?'人命 '+c.person.gz+' '+numWord(c.person):'',c.mtName?'坐山 '+esc(c.mtName):'',c.land&& !c.useDayLand?'未顯示日柱對山':'',c.person&&c.land&&!c.useLandPerson?'未顯示坐山對命':'',c.incomplete?'條件未定':''].filter(Boolean).join('　')||'僅比日課';
+}
+function renderSaved(){
+ const empty=!saved.size;
+ id('clearSaved').disabled=id('downloadSaved').disabled=empty;
+ id('savedList').innerHTML=empty?'<div class="empty">尚無候選時段。可點選時辰旁的書籤加入。</div>':[...saved.values()].map(({s,c},i)=>`<div class="savedrow"><div><strong>${s.day}　${branchLabel(s)} ${timeLabel(s)}</strong>
+ <div class="savedgz">${s.p.map(v=>v.gz).join('　')}</div><small>${cfgText(c)}　${s.mode} 時換日</small></div>
+ <div class="inline"><button class="soft" data-go="${i}">查看</button><button data-del="${i}">移除</button></div></div>`).join('');
+}
+function align(){
+ const r=$('.hour-row.current');
+ if(!r)return;
+ const rect=r.getBoundingClientRect();
+ if(rect.top<0||rect.bottom>innerHeight)r.scrollIntoView({block:'center'});
+}
+
+function csvRows(entries){
+ const header=['日期','時辰','起','迄（不含）','換日','年柱','月柱','日柱','時柱','卦名（年月日時）','玄空數（年月日時）','卦運（年月日時）','年對日','月對日','時對日','人命','人命卦名','人命玄空數','人命卦運','年對命','月對命','日對命','時對命','坐山','日對山','山對命','四柱吉格','各柱對日配對'];
+ const rows=[header];
+ for(const {s,c} of entries){
+   const j=s.j,h=c.person;
+   rows.push([s.day,branchLabel(s),fmtMinute(s.start),fmtMinute(s.end),s.mode+'時',...s.p.map(v=>v.gz),s.p.map(v=>v.name).join('、'),s.p.map(v=>v.xuan+v.element).join('、'),s.p.map(v=>hanNumeral(v.yun)).join('、'),...j.base,h?.gz,h?.name,h?h.xuan+h.element:'',h?hanNumeral(h.yun):'',...NAMES.map((_,i)=>j.toPerson[i]),c.mtName,j.dayLand,j.landPerson,s.analysis.totals.join('／'),s.analysis.comparisons.map(a=>NAMES[a.i]+' 玄空'+(a.x.join('、')||'—')+' 卦運'+(a.y.join('、')||'—')).join('／')]);
+ }
+ return rows;
+}
+
+function download(entries,name){
+ const rows=csvRows(entries);
+ const out='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';(document.querySelector('dialog[open]')||document.body).appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function printTable(){
+ if(!current.length){id('printArea').innerHTML='請先選擇有效日期。';return}
+ const c=settings,s0=current[0];
+ id('printArea').innerHTML=`<h1>三元玄空擇日　${date.value}　${week(date.value)}</h1>
+ <p>${cfgText(c)}　${mode.value} 時換日　臺灣時間</p>
+ <p>${id('solar').textContent}　${id('weekday').textContent}</p>
+ <table><thead><tr><th>時段</th>${NAMES.map(n=>`<th>${n}</th>`).join('')}<th>對日<br>年、月、時</th><th>對命<br>年、月、日、時</th></tr></thead>
+ <tbody>${current.map(s=>`<tr><td>${branchLabel(s)}<br>${timeLabel(s)}</td>${s.p.map(v=>`<td><small>${v.xuan}${v.element}</small><strong>${v.gz}</strong><small>${hanNumeral(v.yun)}</small></td>`).join('')}
+ <td>${s.j.base.join(' ')}${s.j.dayLand?'<br>日對山 '+s.j.dayLand:''}</td><td>${s.j.toPerson.join(' ')||'—'}</td></tr>`).join('')}</tbody></table>
+ <p>上列玄空數與五行，下列卦運。${s0.j.landPerson?'坐山對人命為'+s0.j.landPerson+'。':''}生入、剋入為進氣，生出、剋出為退氣，同五行為比和。</p>`;
+}
+
+
+function jump(d,minute){
+ if(!goodDate(d))return;
+ date.value=d;render(minute,true);
+}
+date.onchange=date.oninput=()=>render(undefined,true);
+id('today').onclick=()=>{const now=todayTW();jump(now.day,now.minute)};
+id('prevDay').onclick=()=>jump(moveDay(date.value,-1));
+id('nextDay').onclick=()=>jump(moveDay(date.value,1));
+[mode,person,spring,land,id('useDayLand'),id('useLandPerson')].forEach(x=>x.onchange=()=>render(undefined,true));
+birth.oninput=()=>render(undefined,true);
+mount.onchange=()=>{loadLand();render(undefined,true)};
+degree.oninput=()=>{loadLand();render(undefined,true)};
+id('degSwitch').onclick=()=>{degMode=!degMode;switchLayout();loadLand();render(undefined,true);(degMode?degree:mount).focus()};
+id('birthSwitch').onclick=()=>{birthMode=!birthMode;switchLayout();render(undefined,true);(birthMode?birth:person).focus()};
+id('reset').onclick=()=>{resetConditions();render(undefined,true)};
+id('mtHelp').onclick=e=>{const b=e.target.closest('[data-slot]');if(b){land.value=b.dataset.slot;render(undefined,true)}};
+$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+id('hours').onclick=e=>{
+ if(e.target.closest('#showAll')){render(undefined,true);return}
+ const r=e.target.closest('.hour-row');if(!r)return;
+ const s=shown.find(v=>v.start===+r.dataset.start);if(!s)return;
+ if(e.target.closest('.pick'))toggleSave(s);
+ else {
+   choose(s,true);
+   if(e.target.closest('.read-detail')){
+    const el=$('.detail details[data-detail="pair"]');
+    if(el){el.open=true;el.scrollIntoView({block:'nearest'})}
+   }else if(!mobile.matches)id('detail').scrollTop=0;
+ }
+};
+id('query').onclick=()=>{
+ render(undefined,true);
+ if(!goodDate(date.value)){date.focus();return}
+ if(settings.incomplete){id('advanced').open=true;id('mtHelp').scrollIntoView({block:'center'});return}
+ id('intro').scrollIntoView({block:'start'});
+};
+id('rulesBtn').onclick=()=>{id('rulesD').showModal();id('rulesD').scrollTop=0};
+id('favBtn').onclick=()=>{renderSaved();id('favD').showModal();id('favD').scrollTop=0};
+id('example').onclick=()=>{id('rulesD').close();resetConditions();mode.value='00';jump('2027-07-27',780);choose(focus,true);if(!mobile.matches)align()};
+id('savedList').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-del')){saved.delete([...saved.keys()][+b.dataset.del]);redrawMarks();renderSaved();return}
+ if(b.hasAttribute('data-go')){
+   const entry=[...saved.values()][+b.dataset.go];id('favD').close();
+   restore(entry.q);render(entry.s.start,true);choose(focus,true);if(!mobile.matches)align();
+ }
+};
+id('clearSaved').onclick=()=>{
+ const copy=new Map(saved);
+ saved.clear();renderSaved();redrawMarks();
+ id('savedList').innerHTML='<div class="empty">已清除所有候選。<button id="undoClear">復原</button></div>';
+ id('undoClear').onclick=()=>{for(const [k,v] of copy)saved.set(k,v);redrawMarks();renderSaved()};
+};
+id('mobBody').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-step')){
+   const next=shown[shown.indexOf(focus)+Number(b.dataset.step)];if(next)choose(next,true);
+ }
+ if(b.hasAttribute('data-pick'))toggleSave(focus);
+};
+$$('dialog').forEach(d=>{
+ d.addEventListener('click',e=>{
+   if(e.target.closest('[data-close]'))d.close();
+   if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}
+ });
+});
+id('mobileD').onclose=()=>{if(mobile.matches)align()};
+mobile.addEventListener('change',()=>{if(!mobile.matches&&id('mobileD').open)id('mobileD').close();if(focus)updateDetail()});
+id('export').onclick=()=>{if(current.length)download(current.map(s=>({s,c:settings})),'三元玄空擇日_'+dayValue)};
+id('downloadSaved').onclick=()=>download(saved.values(),'三元玄空擇日_候選時段');
+id('print').onclick=()=>{printTable();window.print()};
+window.addEventListener('beforeprint',printTable);
+const now=todayTW();
+date.value=goodDate(now.day)?now.day:'2027-07-27';
+switchLayout();loadLand();render();
+
+
+}
+  }
+  let initialized = false;
+  const authorized = () => document.documentElement.classList.contains('auth-ready') &&
+    window.TIANSHU_MEMBER?.canAccessPage('xuankong-date.html') === true;
+  function start() {
+    if (initialized || !authorized()) return;
+    initialized = true;
+    observer.disconnect();
+    initialize();
+    if (location.hash === '#daily-selection') {
+      requestAnimationFrame(() => document.getElementById('daily-selection').scrollIntoView({block:'start'}));
+    }
+  }
+  const observer = new MutationObserver(start);
+  observer.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  start();
+})();
+</script>
+</body>
+</html>

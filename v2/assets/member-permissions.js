@@ -1,6 +1,6 @@
 // 2027-01-01：依老師確認的學生、付費會員及 VIP 權限設定。
 // 新功能需先指定一般、正式會員的開放範圍，再加入本表。
-export const PERMISSIONS_VERSION = '20270101-member-tiers';
+export const PERMISSIONS_VERSION = '20270101-xuankong-date';
 export const MEMBER_HOME = 'member-tools.html';
 export const PLAN_LABELS = Object.freeze({
   free: '一般（學生）',
@@ -32,6 +32,7 @@ export const PAGE_PERMISSIONS = Object.freeze(Object.fromEntries([
   ['xingnian.html', '行年干支・方位查詢', 'free'],
   ['daily-course.html', '用事日課查詢', 'permanent'],
   ['benming-jishen.html', '本命祿馬貴人文昌天官到方查詢', 'permanent'],
+  ['xuankong-date.html', '三元玄空擇日（玄空大卦擇日法）', 'formal'],
   ['bajie-sanqi.html', '八節三奇', 'permanent'],
   ['xuankong.html', '玄空飛星', 'permanent'],
   ['liunian-rules.html', '流年法說明', 'permanent'],

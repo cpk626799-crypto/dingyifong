@@ -130,3 +130,13 @@
 @media(max-width:700px){.member-special-nav{grid-template-columns:1fr}}
 @media(max-width:480px){.member-special-link{gap:10px;padding:9px}.member-special-vip{padding:4px 6px}.member-special-arrow{display:none}}
 @media print{.member-special-nav{display:none!important}}
+
+
+/* 本命吉神與三元玄空擇日：依序排列，沿用共用會員入口的視覺。 */
+.member-jishen-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:1280px;margin:8px auto 0;padding:8px;border:1px solid rgba(224,184,78,.3);border-radius:18px;background:linear-gradient(125deg,rgba(47,39,21,.38),rgba(12,20,36,.96));box-sizing:border-box;text-align:left}
+.member-jishen-nav .member-special-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.member-jishen-nav .member-special-text small{letter-spacing:.06em}
+.member-jishen-nav .member-special-vip{flex:none}
+@media(max-width:900px){.member-jishen-nav{grid-template-columns:1fr}}
+@media(max-width:480px){.member-jishen-nav .member-special-link{flex-wrap:wrap;row-gap:5px}.member-jishen-nav .member-special-mark{width:36px;height:36px}.member-jishen-nav .member-special-vip{margin-left:46px}.member-jishen-nav .member-special-text{flex-basis:calc(100% - 55px)}}
+@media print{.member-jishen-nav{display:none!important}}
