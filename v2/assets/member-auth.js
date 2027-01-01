@@ -1,7 +1,7 @@
 import { supabase } from './supabase-client.js';
 import { MEMBER_HOME, PLAN_LABELS, PAGE_PERMISSIONS, PERMISSIONS_VERSION,
   accountRestriction, canonicalPage, canAccessPage, denialMessage
-} from './member-permissions.js?v=20261013-full';
+} from './member-permissions.js?v=20270101-member-tiers';
 
 const LOGIN_PAGE = 'login.html';
 const PENDING_PAGE = 'pending.html';
@@ -134,7 +134,7 @@ function injectUnifiedMemberNavigation() {
       special = document.createElement('section');
       special.className = 'member-special-nav';
     }
-    special.setAttribute('aria-label', '會員 VIP 專區');
+    special.setAttribute('aria-label', '會員專區');
     const specialTools = [
       ['longde-fude.html', '德', '龍德福德定局', '四吉鎮八煞'],
       ['xingnian.html', '年', '行年干支・方位查詢', '男女命行年與十二地支方位'],
@@ -144,7 +144,7 @@ function injectUnifiedMemberNavigation() {
       `<a class="member-special-link" href="${href}"${page === href ? ' aria-current="page"' : ''}>
         <span class="member-special-mark" aria-hidden="true">${mark}</span>
         <span class="member-special-text"><strong>${label}</strong><small>${subtitle}</small></span>
-        <span class="member-special-vip">VIP 專用</span><span class="member-special-arrow" aria-hidden="true">→</span></a>`
+        <span class="member-special-vip">${href === 'xingnian.html' ? '學生・付費・VIP' : 'VIP 專用'}</span><span class="member-special-arrow" aria-hidden="true">→</span></a>`
     ).join('');
     nav.insertAdjacentElement('afterend', special);
   };
@@ -241,6 +241,10 @@ function injectPermissionNavigation(profile) {
       a.member-feature-locked{opacity:.58;cursor:not-allowed}
       .member-permission-note{margin:8px auto 0;color:#b7c0d2;font-size:.82rem;line-height:1.6;text-align:center}
       .member-restricted-pane{display:none!important}
+      .member-card-access{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px}
+      .member-card-access span{font-size:11px;line-height:1.3;border:1px solid #8e7941;border-radius:999px;color:#f1d581;background:rgba(212,173,74,.09);padding:3px 7px}
+      .member-card-access .member-current-access{color:#d8e8d8;border-color:#698e73}
+      .member-card-access .member-current-locked{color:#d8bdad;border-color:#856e60}
     `;
     document.head.appendChild(style);
     document.querySelectorAll('a[href]').forEach(link => {
@@ -283,10 +287,27 @@ function injectPermissionNavigation(profile) {
     });
 
     if (currentFile() === MEMBER_HOME) {
+      document.querySelectorAll('a.tool[href]').forEach(card => {
+        const page = canonicalPage(memberLinkPage(card));
+        const rule = PAGE_PERMISSIONS[page];
+        if (!rule) return;
+        card.querySelectorAll('.entry-vip, .access-pills, .member-card-access').forEach(badge => badge.remove());
+        const plans = rule.minimumPlan === 'free' ? ['學生', '付費會員', 'VIP'] : rule.minimumPlan === 'formal' ? ['付費會員', 'VIP'] : ['VIP'];
+        const container = document.createElement('span');
+        container.className = 'member-card-access';
+        container.setAttribute('aria-label', `可使用身分：${plans.join('、')}`);
+        plans.forEach(plan => { const pill = document.createElement('span'); pill.textContent = plan; container.appendChild(pill); });
+        const current = document.createElement('span');
+        const allowed = canAccessPage(profile, page);
+        current.className = allowed ? 'member-current-access' : 'member-current-locked';
+        current.textContent = allowed ? '目前可使用' : '目前未開放';
+        container.appendChild(current);
+        card.appendChild(container);
+      });
       const count = Object.keys(PAGE_PERMISSIONS).filter(page => canAccessPage(profile, page)).length;
       const note = document.createElement('p');
       note.className = 'member-permission-note';
-      note.textContent = `${PLAN_LABELS[profile.plan] || '管理員'}｜${profile.role === 'admin' || profile.plan === 'permanent' ? '全部功能開放' : `已開放 ${count} 項功能`}｜權限版本 ${PERMISSIONS_VERSION}`;
+      note.textContent = `${PLAN_LABELS[profile.plan] || '管理員'}｜${profile.role === 'admin' || profile.plan === 'permanent' ? '全部功能開放' : `已開放 ${count} 項功能`}`;
       document.querySelector('.system-header')?.appendChild(note);
     }
   };
@@ -345,3 +366,4 @@ window.addEventListener('pageshow', event => {
     location.reload();
   }
 });
+

@@ -8,11 +8,10 @@ const path = require('node:path');
 const root = path.join(__dirname, '../v2');
 const authSource = fs.readFileSync(path.join(root, 'assets/member-auth.js'), 'utf8');
 const permissionsSource = fs.readFileSync(path.join(root, 'assets/member-permissions.js'), 'utf8');
-const student = ['zibai-ymd.html', 'zibai.html', 'fourtime.html', 'wenchang.html', 'caiwei.html', 'taohua.html'];
-const paid = [...student, 'index.html', 'benming.html', 'renming.html', 'renming-query.html',
-  'yongji.html', 'tongshu.html', 'zhen-luma.html', 'xicai-guihe.html', 'caiguan-shishen.html', 'liufu.html', 'bajie-sanqi.html'];
-const vipOnly = ['xingnian.html', 'longde-fude.html', 'dehu.html', 'taixuan.html', 'buzhen.html', 'xuankong.html', 'liunian-rules.html',
-  'benming-rules.html', 'renming-rules.html', 'rules.html', 'dehu-rules.html'];
+const student = ['wenchang.html', 'caiwei.html', 'taohua.html', 'zibai-ymd.html', 'xingnian.html'];
+const paid = [...student, 'index.html', 'benming.html', 'renming.html', 'renming-query.html', 'zibai.html', 'fourtime.html', 'yongji.html', 'liufu.html'];
+const vipOnly = []; // Full list below tracks all remaining homepage functions.
+vipOnly.push('dehu.html', 'tongshu.html', 'taixuan.html', 'zhen-luma.html', 'buzhen.html', 'xicai-guihe.html', 'caiguan-shishen.html', 'bajie-sanqi.html', 'longde-fude.html', 'daily-course.html', 'benming-jishen.html', 'xuankong.html', 'liunian-rules.html', 'benming-rules.html', 'renming-rules.html', 'rules.html', 'dehu-rules.html');
 const all = [...paid, ...vipOnly];
 
 async function pageFixture(file, profile, options = {}) {
@@ -50,17 +49,18 @@ async function pageFixture(file, profile, options = {}) {
     const profile = { role: 'member', status: 'active', plan, display_name: '測試會員' };
     const home = await pageFixture('member-tools.html', profile);
     assert.equal(home.document.querySelectorAll('a.tool:not(.member-feature-locked)').length, expected.length, `${plan}: homepage`);
-    assert.equal(home.document.querySelectorAll('a.tool').length, 28);
-    assert.match(home.document.querySelector('.member-permission-note').textContent, /20261008-xingnian/);
+    assert.equal(home.document.querySelectorAll('a.tool').length, 30);
+    assert.equal(home.document.querySelectorAll('a.tool .member-card-access').length, 30);
+    assert.ok(home.document.querySelector('.member-permission-note'));
     for (const page of all.filter(page => !expected.includes(page))) {
-      const link = home.document.querySelector(`a.tool[href="${page}"]`);
+      const link = home.document.querySelector(`a.tool[href="${page}"], a.tool[href^="${page}#"]`);
       const event = new home.dom.window.MouseEvent('click', { bubbles: true, cancelable: true });
       assert.equal(link.dispatchEvent(event), false, `${plan}: blocked click ${page}`);
-      assert.equal(home.alerts.at(-1), ['longde-fude.html', 'xingnian.html'].includes(page) ? '僅供 VIP 會員使用' : plan === 'free' ? '僅供正式會員使用' : '僅供永久（VIP）會員使用');
+      assert.equal(home.alerts.at(-1), ['longde-fude.html', 'daily-course.html', 'benming-jishen.html'].includes(page) ? '僅供 VIP 會員使用' : plan === 'free' ? '僅供正式會員使用' : '僅供永久（VIP）會員使用');
     }
     assert.equal(home.document.querySelector('a[href="bajie-sanqi.html"]').nextElementSibling.getAttribute('href'), 'longde-fude.html');
     assert.equal(home.document.querySelector('.longde-signature').textContent, '四吉鎮八煞');
-    assert.equal(home.document.querySelector('a.tool[href="xingnian.html"]').closest('section').getAttribute('aria-labelledby'), 'group-03');
+    assert.equal(home.document.querySelector('a.tool[href="xingnian.html"]').closest('section').getAttribute('aria-labelledby'), 'group-02');
     assert.equal(home.document.querySelector('[aria-labelledby="group-03"] .grid').classList.contains('cols-3'), true);
     assert.deepEqual(home.errors, []);
     home.close();
@@ -84,16 +84,11 @@ async function pageFixture(file, profile, options = {}) {
           assert.equal(newLink.getAttribute('href'), 'longde-fude.html');
           assert.equal(newLink.getAttribute('aria-current'), page === 'longde-fude.html' ? 'page' : null);
           assert.equal(newLink.classList.contains('member-feature-locked'), plan !== 'permanent');
-          assert.equal(special[0].querySelectorAll('a').length, 2);
+          assert.equal(special[0].querySelectorAll('a').length, 3);
           const xingnian = special[0].querySelector('a[href="xingnian.html"]');
           assert.ok(xingnian, `${page}: Xingnian shares the Longde block`);
           assert.equal(xingnian.getAttribute('aria-current'), page === 'xingnian.html' ? 'page' : null);
-          assert.equal(xingnian.classList.contains('member-feature-locked'), plan !== 'permanent');
-          if (plan !== 'permanent') {
-            const event = new fixture.dom.window.MouseEvent('click', { bubbles: true, cancelable: true });
-            assert.equal(xingnian.dispatchEvent(event), false);
-            assert.equal(fixture.alerts.at(-1), '僅供 VIP 會員使用');
-          }
+          assert.equal(xingnian.classList.contains('member-feature-locked'), false);
           const zibai = nav.querySelector('a[href="zibai-ymd.html"]');
           assert.ok(zibai, `${page}: zibai entry remains present`);
           assert.equal(zibai.classList.contains('member-feature-locked'), false, `${plan}: zibai is available`);
@@ -104,7 +99,7 @@ async function pageFixture(file, profile, options = {}) {
         checked++;
       }
     }
-    console.log(`${plan}: homepage ${expected.length}/28, all card alerts and 56 URL variants passed`);
+    console.log(`${plan}: homepage ${expected.length}/30, all card alerts and URL variants passed`);
   }
   const active = { role: 'member', status: 'active', plan: 'free' };
   const affected = ['xingnian.html', 'zhen-luma.html', 'wenchang.html', 'caiwei.html', 'taohua.html', 'bajie-sanqi.html'];
@@ -132,7 +127,7 @@ async function pageFixture(file, profile, options = {}) {
     f.close();
   }
   for (const [file, destination] of [['jishi.html', 'fourtime.html'], ['extended-tools.html', 'member-tools.html']]) {
-    const f = await pageFixture(file, active);
+    const f = await pageFixture(file, { ...active, plan: 'formal' });
     assert.deepEqual(f.redirects, [destination]);
     assert.equal(f.document.documentElement.classList.contains('auth-ready'), false);
     f.close();
@@ -172,3 +167,4 @@ async function pageFixture(file, profile, options = {}) {
   assert.deepEqual(fakeAdmin.redirects, ['member-tools.html']); fakeAdmin.close();
   console.log(`PASS: ${checked} direct URL cases; card click gates, embedded tabs, legacy aliases, login, account states and admin role`);
 })().catch(error => { console.error(error); process.exitCode = 1; });
+

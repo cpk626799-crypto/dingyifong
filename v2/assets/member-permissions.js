@@ -1,6 +1,6 @@
-// 2026-10-08：保留既有分級；龍德福德定局與行年干支・方位查詢僅開放永久 VIP（及有效管理員）。
+// 2027-01-01：依老師確認的學生、付費會員及 VIP 權限設定。
 // 新功能需先指定一般、正式會員的開放範圍，再加入本表。
-export const PERMISSIONS_VERSION = '20261013-full';
+export const PERMISSIONS_VERSION = '20270101-member-tiers';
 export const MEMBER_HOME = 'member-tools.html';
 export const PLAN_LABELS = Object.freeze({
   free: '一般（學生）',
@@ -13,25 +13,26 @@ export const PAGE_PERMISSIONS = Object.freeze(Object.fromEntries([
   ['benming.html', '個人流年祿馬貴人', 'formal'],
   ['renming.html', '六十甲子人命擇日', 'formal'],
   ['renming-query.html', '六十甲子年命擇日查詢', 'formal'],
-  ['zibai.html', '流年紫白查詢', 'free'],
+  ['zibai.html', '流年紫白查詢', 'formal'],
   ['zibai-ymd.html', '流年・流月・流日紫白飛星查詢', 'free'],
   ['dehu.html', '逐日的呼查詢', 'permanent'],
-  ['fourtime.html', '四大吉時月表', 'free'],
+  ['fourtime.html', '四大吉時月表', 'formal'],
   ['yongji.html', '永吉造命課', 'formal'],
-  ['tongshu.html', '通書六十甲子造命', 'formal'],
+  ['tongshu.html', '通書六十甲子造命', 'permanent'],
   ['taixuan.html', '太玄甲子數查詢', 'permanent'],
-  ['zhen-luma.html', '真祿馬貴人', 'formal'],
+  ['zhen-luma.html', '真祿馬貴人', 'permanent'],
   ['wenchang.html', '文昌', 'free'],
   ['caiwei.html', '財位', 'free'],
   ['taohua.html', '桃花位', 'free'],
   ['buzhen.html', '流年佈陣用日', 'permanent'],
-  ['xicai-guihe.html', '喜財貴人鶴神方位查詢', 'formal'],
-  ['caiguan-shishen.html', '財・官・十神相配查詢', 'formal'],
+  ['xicai-guihe.html', '喜財貴人鶴神方位查詢', 'permanent'],
+  ['caiguan-shishen.html', '財・官・十神相配查詢', 'permanent'],
   ['liufu.html', '六富日查詢', 'formal'],
   ['longde-fude.html', '龍德福德定局', 'permanent'],
-  ['xingnian.html', '行年干支・方位查詢', 'permanent'],
+  ['xingnian.html', '行年干支・方位查詢', 'free'],
   ['daily-course.html', '用事日課查詢', 'permanent'],
-  ['bajie-sanqi.html', '八節三奇', 'formal'],
+  ['benming-jishen.html', '本命祿馬貴人文昌天官到方查詢', 'permanent'],
+  ['bajie-sanqi.html', '八節三奇', 'permanent'],
   ['xuankong.html', '玄空飛星', 'permanent'],
   ['liunian-rules.html', '流年法說明', 'permanent'],
   ['benming-rules.html', '個人流年法說明', 'permanent'],
@@ -74,7 +75,7 @@ export function canAccessPage(profile, page, now = Date.now()) {
 
 export function denialMessage(profile, page) {
   if (page === 'admin.html') return '僅供管理員使用';
-  if (['longde-fude.html', 'xingnian.html', 'daily-course.html'].includes(canonicalPage(page))) return '僅供 VIP 會員使用';
+  if (['longde-fude.html', 'daily-course.html', 'benming-jishen.html'].includes(canonicalPage(page))) return '僅供 VIP 會員使用';
   // 一般會員沿用老師指定的警示文字。
   if (profile?.plan === 'free') return '僅供正式會員使用';
   if (PAGE_PERMISSIONS[canonicalPage(page)]?.minimumPlan === 'permanent') {
@@ -82,3 +83,4 @@ export function denialMessage(profile, page) {
   }
   return '此會員等級尚未開通本項功能';
 }
+
