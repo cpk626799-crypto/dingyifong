@@ -1,5 +1,5 @@
 import {supabase} from './supabase-client.js';
-import {PAGE_PERMISSIONS,PLAN_LABELS} from './member-permissions.js';
+import {PAGE_PERMISSIONS,PLAN_LABELS} from './member-permissions.js?v=20270101-explanation-accounts';
 const label=p=>PAGE_PERMISSIONS[p]?.label||({'member-tools.html':'會員首頁','admin.html':'管理後台'}[p]||p||'—');
 const fmt=v=>v?new Intl.DateTimeFormat('zh-TW',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Taipei'}).format(new Date(v)):'—';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

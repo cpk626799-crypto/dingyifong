@@ -1,13 +1,19 @@
 import { supabase } from './supabase-client.js';
-import { PAGE_PERMISSIONS, isExplanationPage } from './member-permissions.js';
-const page=location.pathname.split('/').pop() || 'index.html';
+import { PAGE_PERMISSIONS, isExplanationPage, canonicalPage } from './member-permissions.js?v=20270101-explanation-accounts';
+// Cloudflare Pages strips .html from the URL; use the exact guard page key.
+export function trafficPage(path) {
+  const name=String(path||'').split('/').pop() || 'index.html';
+  return canonicalPage(name.includes('.') ? name : name+'.html');
+}
 const $=s=>document.querySelector(s);
-let timer, busy=false,event;
-const permitted=page==='member-tools.html'||page==='admin.html'||(Object.hasOwn(PAGE_PERMISSIONS,page)&&!isExplanationPage(page));
-const home=page==='member-tools.html';
+let timer, busy=false,event,started=false;
 const state=()=>window.TIANSHU_MEMBER;
-export function startTraffic(){
-  if (!permitted || !state()) return;
+export function startTraffic(guardPage=location.pathname){
+  const page=trafficPage(guardPage);
+  const permitted=page==='member-tools.html'||page==='admin.html'||(Object.hasOwn(PAGE_PERMISSIONS,page)&&!isExplanationPage(page));
+  const home=page==='member-tools.html';
+  if (started || !permitted || !state() || !state().canAccessPage(page)) return;
+  started=true;
   if(home){
     const el=document.createElement('p');
     el.style.cssText='color:#dbca95;font-size:.9rem;margin:10px 0 0';
@@ -35,5 +41,5 @@ export function startTraffic(){
   tick(); timer=setInterval(tick,30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
   supabase.auth.onAuthStateChange((name)=>{if(name==='SIGNED_OUT')clearInterval(timer)});
-  if(page==='admin.html' && state().profile.role==='admin') import('./admin-traffic.js?v=20270101').then(m=>m.init()).catch(console.warn);
+  if(page==='admin.html' && state().profile.role==='admin') import('./admin-traffic.js?v=20270101-routefix2').then(m=>m.init()).catch(console.warn);
 }
