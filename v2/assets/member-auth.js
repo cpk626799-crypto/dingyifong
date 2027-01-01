@@ -380,6 +380,8 @@ async function guard() {
     injectMemberHomeNavigation(profile);
     injectPermissionNavigation(profile);
     unlockPage();
+    // Optional telemetry may never block member login or tools.
+    import('./member-traffic.js?v=20270101').then(m => m.startTraffic()).catch(() => {});
   } catch (error) {
     console.error('[member-auth]', error);
     location.replace(`${LOGIN_PAGE}?error=profile`);
