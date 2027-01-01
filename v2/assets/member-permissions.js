@@ -1,6 +1,6 @@
 // 2027-01-01：依老師確認的學生、付費會員及 VIP 權限設定。
 // 新功能需先指定一般、正式會員的開放範圍，再加入本表。
-export const PERMISSIONS_VERSION = '20270101-xuankong-date';
+export const PERMISSIONS_VERSION = '20270101-explanation-accounts';
 export const MEMBER_HOME = 'member-tools.html';
 export const PLAN_LABELS = Object.freeze({
   free: '一般（學生）',
@@ -42,6 +42,31 @@ export const PAGE_PERMISSIONS = Object.freeze(Object.fromEntries([
   ['dehu-rules.html', '的呼規則', 'permanent']
 ].map(([file, label, minimumPlan]) => [file, Object.freeze({ label, minimumPlan })])));
 
+// 說明專區僅允許指定帳號；以摘要比對，避免在公開原始碼列出 Email。
+const EXPLANATION_PAGES = new Set([
+  'liunian-rules.html', 'benming-rules.html', 'renming-rules.html',
+  'rules.html', 'dehu-rules.html'
+]);
+const EXPLANATION_EMAIL_HASHES = new Set([
+  'dcdf341988d99e02269d20cbcdc2c0109412077b2d84a1808243e497bbb93fc4',
+  '5bfcbbd797a94748b72c25a202f5f7bece889950d1489789e652d19c98f4ca7e'
+]);
+
+export function isExplanationPage(page) {
+  return EXPLANATION_PAGES.has(canonicalPage(page));
+}
+
+export async function isExplanationEmail(email) {
+  if (typeof email !== 'string' || !globalThis.crypto?.subtle) return false;
+  try {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+    const hash = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+    return EXPLANATION_EMAIL_HASHES.has(hash);
+  } catch {
+    return false;
+  }
+}
+
 const PLAN_RANK = Object.freeze({ free: 0, formal: 1, permanent: 2 });
 const LEGACY_PAGES = Object.freeze({
   'jishi.html': 'fourtime.html',
@@ -66,6 +91,7 @@ export function accountRestriction(profile, now = Date.now()) {
 export function canAccessPage(profile, page, now = Date.now()) {
   if (accountRestriction(profile, now)) return false;
   page = canonicalPage(page);
+  if (isExplanationPage(page)) return profile.explanationAccess === true;
   if (page === 'admin.html') return profile.role === 'admin';
   if (profile.role === 'admin' || profile.plan === 'permanent') return true;
   if (!Object.hasOwn(PLAN_RANK, profile.plan)) return false;
@@ -75,6 +101,7 @@ export function canAccessPage(profile, page, now = Date.now()) {
 }
 
 export function denialMessage(profile, page) {
+  if (isExplanationPage(page)) return '說明專區僅供指定帳號使用';
   if (page === 'admin.html') return '僅供管理員使用';
   if (['longde-fude.html', 'daily-course.html', 'benming-jishen.html'].includes(canonicalPage(page))) return '僅供 VIP 會員使用';
   // 一般會員沿用老師指定的警示文字。

@@ -1,7 +1,7 @@
 import { supabase } from './supabase-client.js';
 import { MEMBER_HOME, PLAN_LABELS, PAGE_PERMISSIONS, PERMISSIONS_VERSION,
-  accountRestriction, canonicalPage, canAccessPage, denialMessage
-} from './member-permissions.js?v=20270101-xuankong-date';
+  accountRestriction, canonicalPage, canAccessPage, denialMessage, isExplanationPage, isExplanationEmail
+} from './member-permissions.js?v=20270101-explanation-accounts';
 
 const LOGIN_PAGE = 'login.html';
 const PENDING_PAGE = 'pending.html';
@@ -310,7 +310,7 @@ function injectPermissionNavigation(profile) {
         const rule = PAGE_PERMISSIONS[page];
         if (!rule) return;
         card.querySelectorAll('.entry-vip, .access-pills, .member-card-access').forEach(badge => badge.remove());
-        const plans = rule.minimumPlan === 'free' ? ['學生', '付費會員', 'VIP'] : rule.minimumPlan === 'formal' ? ['付費會員', 'VIP'] : ['VIP'];
+        const plans = isExplanationPage(page) ? ['指定帳號'] : rule.minimumPlan === 'free' ? ['學生', '付費會員', 'VIP'] : rule.minimumPlan === 'formal' ? ['付費會員', 'VIP'] : ['VIP'];
         const container = document.createElement('span');
         container.className = 'member-card-access';
         container.setAttribute('aria-label', `可使用身分：${plans.join('、')}`);
@@ -325,7 +325,7 @@ function injectPermissionNavigation(profile) {
       const count = Object.keys(PAGE_PERMISSIONS).filter(page => canAccessPage(profile, page)).length;
       const note = document.createElement('p');
       note.className = 'member-permission-note';
-      note.textContent = `${PLAN_LABELS[profile.plan] || '管理員'}｜${profile.role === 'admin' || profile.plan === 'permanent' ? '全部功能開放' : `已開放 ${count} 項功能`}`;
+      note.textContent = `${PLAN_LABELS[profile.plan] || '管理員'}｜已開放 ${count} 項功能`;
       document.querySelector('.system-header')?.appendChild(note);
     }
   };
@@ -342,6 +342,18 @@ async function guard() {
     }
 
     const profile = await loadProfile(session.user.id);
+    // 只對候選帳號向 Auth 伺服器確認目前使用者與已驗證 Email。
+    profile.explanationAccess = false;
+    if (await isExplanationEmail(session.user.email)) {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        const user = data?.user;
+        profile.explanationAccess = !error && user?.id === session.user.id &&
+          Boolean(user.email_confirmed_at || user.confirmed_at) && await isExplanationEmail(user.email);
+      } catch {
+        // 驗證失敗時關閉說明專區，其他會員功能照常。
+      }
+    }
     const page = currentFile();
 
     const restriction = accountRestriction(profile);
